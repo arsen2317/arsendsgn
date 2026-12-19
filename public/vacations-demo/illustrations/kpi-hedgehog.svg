@@ -1,0 +1,73 @@
+<svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+<!-- Ёжик с узелком и птенец изучают карту: иллюстрация пользователя для баннера «Мои КПЭ» (решение 84; птенец – отдельно, HeroBird.jsx, решение 85) -->
+<style>.peek{transform-box:fill-box;transform-origin:center;animation:blink 6s ease infinite}@keyframes blink{0%,43%,46%,100%{transform:scaleY(1)}44.5%{transform:scaleY(.08)}}@media(prefers-reduced-motion:reduce){.peek{animation:none}}</style>
+<defs>
+ <path id="glint" d="M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12"/>
+ <path id="cloud" d="M0 0q1-12 21-12C19-40 61-48 69-22Q89-32 99-12Q113-13 119 0Z"/>
+ <path id="petal" d="M0 0Q-31 -23 -40 -46Q-43 -59 -33 -59Q-16 -57 0 0"/>
+ <clipPath id="paper"><path d="M151 158L232 177 313 159 406 177 386 286 306 266 235 286 161 265Z"/></clipPath>
+</defs>
+<g fill="#fff" opacity=".8"><use href="#cloud" transform="translate(48 95) scale(.8)"/><use href="#cloud" transform="translate(483 82) scale(1.05)"/><use href="#cloud" transform="translate(589 41) scale(.48)"/></g>
+<path fill="#94caff" d="M-40 305Q113 181 234 214Q326 222 408 209Q531 158 661 210V300Z"/>
+<path fill="#509cff" d="M39 306Q127 217 239 248Q417 254 501 225Q576 199 665 229V320Z"/>
+<g fill="#2470df" transform="translate(125 290)"><use href="#petal" transform="scale(1.5 1)"/><use href="#petal" transform="rotate(32) scale(1.1 1.6)"/><use href="#petal" transform="rotate(60)"/></g>
+<g fill="#2066cf" transform="translate(589 291)"><use href="#petal" transform="scale(1.2)"/><use href="#petal" transform="rotate(16) scale(1.4 1.5)"/><use href="#petal" transform="rotate(53) scale(1.2 1.8)"/><use href="#petal" transform="rotate(83) scale(1 1.25)"/></g>
+<g fill="#fff"><use href="#glint" x="159" y="51"/><use href="#glint" transform="translate(118 134) scale(.7)"/><use href="#glint" transform="translate(492 107) scale(.8)"/><use href="#glint" transform="translate(551 240) scale(.7)"/><use href="#glint" transform="translate(79 225) scale(.8)"/></g>
+<g fill="#ffb02e"><use href="#glint" transform="translate(235 30) scale(.8)"/><use href="#glint" transform="translate(477 35) scale(1.2)"/><use href="#glint" transform="translate(91 167) scale(1.15)"/></g>
+<g stroke="#132e53" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#985039" d="M255 135Q213 214 203 295H457L477 286L466 264L487 266L469 236L488 238L467 207L482 205L451 164L426 115Z"/>
+<path fill="#ffedc8" d="M206 293Q221 144 303 136Q421 129 446 290Z"/>
+<!-- Hedgehog -->
+<g>
+<path fill="#985039" d="M259 151Q226 117 224 87L240 91Q227 69 230 58Q231 53 255 61Q249 42 254 35Q257 32 279 44Q278 26 286 18Q290 15 307 32Q314 15 325 10Q330 9 341 26Q360 9 369 11Q372 13 370 30Q393 18 406 23L401 42Q422 33 438 40L429 57Q453 56 465 66L450 80Q473 85 480 96L461 104Q482 117 484 130L462 131Q475 146 474 157L451 153Q459 170 453 177L425 171Q407 191 369 193Z"/>
+<path fill="#bd6941" stroke="none" d="M247 104Q239 84 241 74L269 84L264 50L292 61L295 33L322 50L336 28L355 51L381 36L377 60L410 53L404 77L440 80L419 98L457 116L432 122L448 147L393 153L278 144Z"/>
+<path d="M273 61l7 10M301 43l6 9M329 30l1 9M354 46l6-8M390 48l-7 9M415 66l-10 6M440 94l-13 3M453 123l-11-3M458 144l-12-5M245 77l7 6" fill="none" stroke="#f8ac69" stroke-width="4.5"/>
+<path fill="#fcb481" d="M263 109Q242 87 259 73Q273 64 288 87M368 82Q381 53 403 70Q420 84 395 106"/>
+<path d="M265 84q7-4 12 6M385 85q6-10 12-4" fill="none" stroke="#bc6444" stroke-width="4"/>
+<path fill="#fff1d2" d="M245 130C251 109 255 74 283 70Q307 66 318 84C343 56 376 65 392 99Q404 124 429 126L415 134L430 143Q409 177 335 184C276 190 229 161 245 130Z"/>
+<path fill="#fffaf0" stroke="none" d="M264 147Q276 143 287 130Q311 112 336 134Q362 156 402 156Q372 182 328 182Q282 180 264 147Z"/>
+<g fill="#ff9c88" stroke="none"><ellipse cx="269" cy="136" rx="13" ry="7"/><ellipse cx="374" cy="134" rx="16" ry="8"/></g>
+<path d="M271 99q5-6 12-5M345 92q9-4 16 2" stroke-width="3" fill="none"/>
+<g class="peek" fill="#112848" stroke="none">
+<ellipse cx="280" cy="115" rx="7.5" ry="10"/><ellipse cx="350" cy="113" rx="8" ry="10.5"/>
+<g fill="white"><circle cx="278" cy="112" r="2.6"/><circle cx="348" cy="110" r="2.8"/></g>
+</g>
+<path d="M298 124Q314 119 322 130Q324 141 306 145Q294 145 290 136Q288 128 298 124Z" fill="#102442" stroke="none"/>
+<ellipse cx="300" cy="129" rx="4" ry="2.3" transform="rotate(-16 300 129)" fill="white" stroke="none"/>
+<path d="M311 149Q326 154 342 140Q333 169 311 149Z" fill="#ff7e75" stroke-width="3"/>
+<!-- A tiny leaf caught on the spines -->
+<path d="M398 44Q400 11 441 15Q429 47 398 44Z" fill="#68c997" stroke-width="2.6"/>
+<path d="M391 50l33-24" fill="none" stroke-width="2.5"/>
+</g>
+<!-- Travelling bundle -->
+<path d="M368 205L547 72Q558 65 562 75Q564 80 558 84L365 222Z" fill="#cb803f"/>
+<path stroke="#ffce80" stroke-width="3" d="M414 177L549 78"/>
+<g transform="translate(513,107)">
+ <path d="M-1 0Q-43 -11 -37 -40Q-11 -37 -1 0M0 0Q3 -36 32 -40Q36 -15 0 0" fill="#fff9ee"/>
+ <path fill="#fff9ee" d="M0 0C-17 14 -62 52 -43 80Q-29 102 8 99C61 97 64 58 34 31Z"/>
+ <path d="M-11 0Q-8 -11 4 -8Q14 -4 9 6Q-2 17 -11 0Z" fill="#ffedce"/>
+ <g fill="#ff7046" stroke="none">
+ <circle cx="-24" cy="-25" r="5"/><circle cx="20" cy="-22" r="5"/>
+ <circle cx="0" cy="23" r="6"/><circle cx="-20" cy="44" r="6"/><circle cx="21" cy="41" r="6"/>
+ <circle cx="1" cy="58" r="6"/><circle cx="37" cy="62" r="6"/><circle cx="-34" cy="66" r="6"/>
+ <circle cx="-14" cy="85" r="6"/><circle cx="18" cy="82" r="6"/>
+ </g>
+</g>
+<!-- A folded map -->
+<g transform="translate(-2 9)">
+<g clip-path="url(#paper)">
+<path fill="#fff2cb" stroke="none" d="M140 145H415V300H140Z"/>
+<path fill="#ffda91" stroke="none" d="M232 177L313 159 305 298H235Z"/>
+<path fill="#87ca9e" stroke="none" d="M142 139L195 165Q208 205 180 191T142 216ZM327 153Q325 185 356 187T398 208L415 163ZM141 236Q161 211 192 237T237 239Q271 227 272 292H140ZM329 277Q329 243 363 242T402 211L410 292Z"/>
+<path d="M273 148Q317 197 279 209Q244 219 283 243T277 291" stroke="#6fc5fb" fill="none" stroke-width="9"/>
+<path d="M232 177L235 286M313 159L306 266" stroke="#c9904d" stroke-width="1.7" fill="none"/>
+<path d="M203 254C201 224 261 253 253 217S193 208 219 199C272 174 294 242 340 226" fill="none" stroke="#e65d42" stroke-width="3.4" stroke-dasharray="6 7"/>
+<circle cx="203" cy="254" r="5" fill="#fa664d" stroke="none"/>
+<path d="M338 227Q305 192 338 189Q370 192 338 227Z" fill="#ff614f" stroke="#de4636" stroke-width="1.5"/><circle cx="338" cy="202" r="5.8" fill="#fff" stroke="none"/>
+</g>
+<path fill="none" d="M151 158L232 177 313 159 406 177 386 286 306 266 235 286 161 265Z"/>
+<g fill="#ffedc8"><path d="M158 191C132 187 125 218 140 237Q161 256 179 231Q196 202 158 191Z"/><path d="M392 201C426 188 441 226 424 244Q411 261 386 244Q361 215 392 201Z"/></g>
+<path fill="none" stroke-width="2.6" d="M177 204l-7 3M180 217l-8 1M378 216l8 3M378 228l7 1"/>
+</g>
+</g>
+</svg>

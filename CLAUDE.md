@@ -26,6 +26,11 @@ The site is also deployed to Vercel; the stable Git Branch URL pattern is `arsen
 - **NEVER start the local dev server (`npm run dev`) or run `npm install`** unless there is no other way to diagnose a problem — and even then, ask the user for explicit permission first. The user reviews changes themselves via the Vercel preview deploy; a local run is redundant in almost all cases.
 - **Before running anything that could burn a large number of tokens** (large greps/diffs across many files, large MCP dumps, installs, builds, multi-step exploration of unfamiliar areas, etc.), warn the user first and get their go-ahead.
 
+## Vacations case (`app/vacations`)
+
+- `public/vacations-demo/` is a static copy of the public showcase build of the vacation-service prototype (repo arsen2317/vacations, `npm run build:showcase` → copy `dist-showcase/` here). The real prototype on its subdomain stays behind a password; this copy has no KPI part, no AI API and no real data. Open it as `/vacations-demo/index.html` (`?lang=en` for English) — Next does not serve `index.html` for a bare folder. Screens in `public/images/vacations-*.webp` were captured from that build.
+- The case metrics in `lib/i18n.js` (`caseVacations.metrics`) are illustrative until the user confirms real figures.
+
 ## CSS gotchas
 
 - Shrink-to-fit techniques (`align-self: flex-start`, `width: fit-content`, `display: table`) cannot make a box narrower than its content's max-content width (the longest unwrapped line). If a text box must wrap to a narrower width than its longest line, insert an explicit `<br />` to change what max-content is computed from, combined with `width: max-content; max-width: 100%`.
