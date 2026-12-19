@@ -112,6 +112,7 @@ export default function Skills() {
       const onLeave = () => { pointer.active = false; };
       section.addEventListener('pointermove', onMove, { passive: true });
       section.addEventListener('pointerleave', onLeave);
+      section.addEventListener('pointercancel', onLeave);
 
       const MAX_V = 28;
       const stir = () => {
@@ -188,6 +189,7 @@ export default function Skills() {
         visObserver.disconnect();
         section.removeEventListener('pointermove', onMove);
         section.removeEventListener('pointerleave', onLeave);
+        section.removeEventListener('pointercancel', onLeave);
         Engine.clear(engine);
       };
     };

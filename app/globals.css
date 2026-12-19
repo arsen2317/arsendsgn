@@ -41,6 +41,8 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   scrollbar-width: none;
+  /* No grey/blue rectangle flashing over buttons and links on tap in mobile browsers */
+  -webkit-tap-highlight-color: transparent;
 }
 
 html::-webkit-scrollbar { display: none; }
@@ -1044,6 +1046,7 @@ html.entrance-ready [data-word] {
   .work-disciplines { align-items: flex-start; }
   /* Phones/tablets: a plain column, media fills the card as before */
   .work-grid { flex-direction: column; align-items: stretch; gap: 8px; --work-media-w: 100%; }
+  .work-item { flex: none; }
   .work-thumb { padding: clamp(24px, 3.33vw, 48px) clamp(12px, 1.53vw, 22px); }
 
   /* Footer */
