@@ -87,10 +87,12 @@ export default function VacationsCase() {
       return (
         <div className={styles.dark}>
           <div className={styles.metrics}>
-            <p className={styles.metricsTitle}>{cv.metricsTitle}</p>
             <div className={styles.metricsGrid}>
-              {cv.metrics.map((m) => (
-                <div key={m.label} className={styles.metric}>
+              {cv.metrics.map((m, i) => (
+                <div
+                  key={m.label}
+                  className={`${styles.metric}${i === cv.metrics.length - 1 ? ` ${styles.metricWide}` : ''}`}
+                >
                   <span className={styles.metricValue}>{m.value}</span>
                   <span className={styles.metricLabel}>{m.label}</span>
                   <span className={styles.metricNote}>{m.note}</span>
