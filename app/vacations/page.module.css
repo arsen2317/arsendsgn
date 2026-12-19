@@ -448,6 +448,24 @@
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
 }
 
+/* «До редизайна» — big label over screens of the old service, so nobody takes them for my design */
+.beforeLabel {
+  position: absolute;
+  top: clamp(1.2rem, 2.5vw, 3.2rem);
+  left: clamp(1.2rem, 2.5vw, 3.2rem);
+  z-index: 1;
+  background: var(--accent-yellow);
+  color: var(--bg-dark);
+  font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.8rem, 1.2rem + 3.2vw, 7.2rem);
+  line-height: 1;
+  padding: 0.25em 0.4em;
+  border-radius: var(--r-xs);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
 /* Full-screen overlay with the live prototype */
 .demoOverlay {
   position: fixed;

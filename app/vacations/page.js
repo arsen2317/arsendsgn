@@ -31,6 +31,9 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const SLIDE_IDS = ['intro', 'problem', 'research', 'home', 'period', 'plan', 'colleagues', 'manager', 'results'];
 
+/* Screens of the old service (not my design) — get a big «До редизайна» label */
+const BEFORE_IDS = ['problem', 'research'];
+
 /* Slide visuals by id; 'results' is rendered as metric cards instead of an image */
 const SLIDE_IMAGES = {
   intro:      '/images/vacations-hub.webp',
@@ -103,6 +106,9 @@ export default function VacationsCase() {
         <div className={styles.mediaFrame}>
           <img className={styles.frameMedia} src={`${BASE}${SLIDE_IMAGES[id]}`} alt="" />
         </div>
+        {BEFORE_IDS.includes(id) && (
+          <div className={styles.beforeLabel}>{cv.beforeLabel}</div>
+        )}
         {id === 'intro' && (
           <div className={styles.demoCover}>
             <button type="button" className={`badge yellow ${styles.ctaBadge}`} onClick={openDemo} onMouseEnter={playFx}>
@@ -346,7 +352,7 @@ export default function VacationsCase() {
             </div>
 
             <div className={styles.subtitleBox} data-subtitle>
-              <p className={styles.subtitle}>{cv.subtitle[0]}<br />{cv.subtitle[1]}</p>
+              <p className={styles.subtitle}>{cv.subtitle[0]}</p>
             </div>
 
             <div className={`${styles.skillTags} ${styles.skillTagsDesktop}`}>
