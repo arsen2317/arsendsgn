@@ -244,10 +244,13 @@ body {
   border: none;
   cursor: pointer;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, color 0.3s ease;
 }
 .header-hint:hover { opacity: 0.55; }
 .header-hint--reset { color: var(--text-primary); font-weight: 500; }
+/* Over a dark section (SiteHeader checks what is under the hint while scrolling) */
+.header-hint--on-dark,
+.header-hint--reset.header-hint--on-dark { color: var(--text-light); }
 
 /* ─── HERO ────────────────────────────────────────────── */
 .hero {

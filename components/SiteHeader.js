@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import LangToggle from './LangToggle';
 
 const ST = ({ children }) => (
@@ -38,6 +38,36 @@ export default function SiteHeader({
 }) {
   const internalNavRef = useRef(null);
   const ref = navRef ?? internalNavRef;
+  const hintRef = useRef(null);
+  const [hintOnDark, setHintOnDark] = useState(false);
+
+  /* The hint is plain text on a transparent header — over a dark section (.dark-section
+     or anything marked data-header-dark) it switches to the light colour so it stays visible */
+  useEffect(() => {
+    if (!onHint) return;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const hint = hintRef.current;
+      if (!hint) return;
+      const r = hint.getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      const onDark = [...document.querySelectorAll('.dark-section, [data-header-dark]')].some((el) => {
+        const d = el.getBoundingClientRect();
+        return d.top <= y && d.bottom >= y;
+      });
+      setHintOnDark(onDark);
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(raf);
+    };
+  }, [onHint]);
 
   const handleNavEnter = () => ref.current?.classList.add('nav--active');
   const handleNavLeave = () => ref.current?.classList.remove('nav--active');
@@ -95,7 +125,8 @@ export default function SiteHeader({
       <div className="header-right">
         {onHint && (
           <button
-            className={`header-hint${hintReset ? ' header-hint--reset' : ''}`}
+            ref={hintRef}
+            className={`header-hint${hintReset ? ' header-hint--reset' : ''}${hintOnDark ? ' header-hint--on-dark' : ''}`}
             onClick={onHint}
           >
             {hintReset ? 'reset' : hintLabel}
