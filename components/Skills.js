@@ -40,14 +40,15 @@ export default function Skills() {
       startedRef.current = true;
 
       const Matter = await import('matter-js');
-      const { Engine, Bodies, Body, Composite, Runner } = Matter;
+      const { Engine, Bodies, Body, Composite } = Matter;
 
       const W = section.offsetWidth;
       const H = section.offsetHeight;
       // Distance from viewport top to section top — tags spawn above the screen, not above the container
       const sectionTopFromViewport = section.getBoundingClientRect().top;
 
-      const engine = Engine.create({ gravity: { y: 0.7 } });
+      // More solver iterations = calmer stacks (less jitter where tags rest on each other)
+      const engine = Engine.create({ gravity: { y: 0.7 }, positionIterations: 10, velocityIterations: 8 });
       const bodies = [];
 
       const elements = section.querySelectorAll('[data-skill]');
@@ -78,6 +79,9 @@ export default function Skills() {
 
         Composite.add(engine.world, body);
         bodies.push({ body, el, w, h });
+        // Position only through transform (GPU compositing, no layout per frame)
+        el.style.left = '0px';
+        el.style.top = '0px';
         el.style.visibility = 'visible';
       });
 
@@ -87,24 +91,103 @@ export default function Skills() {
       const wallR = Bodies.rectangle(W + 25, H / 2, 50, H * 3, { isStatic: true });
       Composite.add(engine.world, [floor, wallL, wallR]);
 
-      const runner = Runner.create();
-      Runner.run(runner, engine);
+      /* ── Cursor "stirring" — tags near the pointer pick up its (smoothed) velocity,
+         like a fluid being stirred, and spin a little depending on which side they are hit ── */
+      const RADIUS = Math.max(160, Math.min(W, H) * 0.22); // influence radius, px
+      const pointer = { x: 0, y: 0, vx: 0, vy: 0, active: false, last: 0 };
+      const onMove = (e) => {
+        const r = section.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const now = performance.now();
+        if (pointer.active) {
+          const dt = Math.max(now - pointer.last, 1);
+          // px per physics step (≈16.7 ms), low-pass filtered so jerky mice still feel smooth
+          const k = 0.35;
+          pointer.vx += ((x - pointer.x) / dt * 16.67 - pointer.vx) * k;
+          pointer.vy += ((y - pointer.y) / dt * 16.67 - pointer.vy) * k;
+        }
+        pointer.x = x; pointer.y = y; pointer.last = now; pointer.active = true;
+      };
+      const onLeave = () => { pointer.active = false; };
+      section.addEventListener('pointermove', onMove, { passive: true });
+      section.addEventListener('pointerleave', onLeave);
 
+      const MAX_V = 28;
+      const stir = () => {
+        // Pointer velocity fades when the mouse stops, so resting tags settle instead of being pushed forever
+        pointer.vx *= 0.94;
+        pointer.vy *= 0.94;
+        if (!pointer.active) return;
+        const speed = Math.hypot(pointer.vx, pointer.vy);
+        if (speed < 0.05) return;
+        bodies.forEach(({ body }) => {
+          const dx = body.position.x - pointer.x;
+          const dy = body.position.y - pointer.y;
+          const d = Math.hypot(dx, dy);
+          if (d > RADIUS) return;
+          const f = 1 - d / RADIUS;
+          const fall = f * f * (3 - 2 * f); // smoothstep falloff
+          const blend = 0.2 * fall;
+          // Advect: pull the tag's velocity toward the pointer's velocity.
+          // getVelocity/setVelocity work in px per 16.7 ms whatever the step size (body.velocity is per step)
+          const cur = Body.getVelocity(body);
+          let vx = cur.x + (pointer.vx - cur.x) * blend;
+          let vy = cur.y + (pointer.vy - cur.y) * blend;
+          // Small outward push so the cursor parts the pile instead of only dragging it
+          if (d > 0.001) {
+            const push = Math.min(speed, 12) * 0.06 * fall;
+            vx += (dx / d) * push;
+            vy += (dy / d) * push;
+          }
+          const v = Math.hypot(vx, vy);
+          if (v > MAX_V) { vx *= MAX_V / v; vy *= MAX_V / v; }
+          Body.setVelocity(body, { x: vx, y: vy });
+          // Spin: cross product of offset and pointer velocity
+          const spin = ((dx * pointer.vy - dy * pointer.vx) / (RADIUS * RADIUS)) * 0.5 * fall;
+          Body.setAngularVelocity(body, Math.max(-0.3, Math.min(0.3, Body.getAngularVelocity(body) * 0.95 + spin)));
+        });
+      };
+
+      /* ── One loop for physics and rendering: fixed 120 Hz physics steps inside rAF.
+         Separate Runner + rAF loops drift apart (esp. on 120 Hz screens) and stutter. ── */
+      const STEP = 1000 / 120;
+      let acc = 0;
+      let lastT = performance.now();
       let rafId;
-      const sync = () => {
+      let running = true;
+      const frame = (now) => {
+        acc += Math.min(now - lastT, 50); // cap after tab switches
+        lastT = now;
+        let steps = 0;
+        while (acc >= STEP && steps < 8) {
+          stir();
+          Engine.update(engine, STEP);
+          acc -= STEP;
+          steps++;
+        }
         bodies.forEach(({ body, el, w, h }) => {
           const { x, y } = body.position;
-          el.style.left = `${x - w / 2}px`;
-          el.style.top = `${y - h / 2}px`;
-          el.style.transform = `rotate(${body.angle}rad)`;
+          el.style.transform = `translate3d(${x - w / 2}px, ${y - h / 2}px, 0) rotate(${body.angle}rad)`;
         });
-        rafId = requestAnimationFrame(sync);
+        if (running) rafId = requestAnimationFrame(frame);
       };
-      sync();
+      rafId = requestAnimationFrame(frame);
+
+      // Pause the loop while the section is off screen
+      const visObserver = new IntersectionObserver((entries) => {
+        const visible = entries[0].isIntersecting;
+        if (visible && !running) { running = true; lastT = performance.now(); acc = 0; rafId = requestAnimationFrame(frame); }
+        if (!visible && running) { running = false; cancelAnimationFrame(rafId); }
+      });
+      visObserver.observe(section);
 
       cleanupRef.current = () => {
+        running = false;
         cancelAnimationFrame(rafId);
-        Runner.stop(runner);
+        visObserver.disconnect();
+        section.removeEventListener('pointermove', onMove);
+        section.removeEventListener('pointerleave', onLeave);
         Engine.clear(engine);
       };
     };
