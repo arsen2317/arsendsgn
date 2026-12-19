@@ -29,7 +29,7 @@ The site is also deployed to Vercel; the stable Git Branch URL pattern is `arsen
 ## Vacations case (`app/vacations`)
 
 - `public/vacations-demo/` is a static copy of the public showcase build of the vacation-service prototype (repo arsen2317/vacations, `npm run build:showcase` → copy `dist-showcase/` here). The real prototype on its subdomain stays behind a password; this copy has no KPI part, no AI API and no real data. Open it as `/vacations-demo/index.html` (`?lang=en` for English) — Next does not serve `index.html` for a bare folder. Screens in `public/images/vacations-*.webp` were captured from that build.
-- Case metrics in `lib/i18n.js` (`caseVacations.metrics`): time on task (32 → 18 min) and support requests (~159/month incl. emails, −42%) are the user's real figures; eNPS (−9 → +22) was approved by the user as written; «93% plans on time» is still illustrative until the user confirms it.
+- Case metrics in `lib/i18n.js` (`caseVacations.metrics`): time on task (32 → 18 min) and support requests (~159/month incl. emails, −42%) are the user's real figures; eNPS (−9 → +22) was approved by the user as written. Don't add metrics the user hasn't given or approved.
 
 ## CSS gotchas
 
