@@ -835,17 +835,6 @@ export default function Home() {
             </div>
             <p className="work-title">T-Journal</p>
           </a>
-          <a href="/vacations" className="work-item">
-            <div className="work-thumb">
-              <img
-                src="/images/vacations-hub.webp"
-                alt=""
-                loading="lazy"
-                style={{ aspectRatio: '16 / 9', objectFit: 'cover', objectPosition: 'top' }}
-              />
-            </div>
-            <p className="work-title">MTS Vacations</p>
-          </a>
         </div>
       </section>
 
