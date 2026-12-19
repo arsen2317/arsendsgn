@@ -791,7 +791,7 @@ export default function Home() {
               <video
                 poster="/sber-poster.webp"
                 autoPlay loop muted playsInline
-                style={{width:'100%',aspectRatio:'16 / 9',objectFit:'cover'}}
+                style={{aspectRatio:'16 / 9',objectFit:'cover'}}
                 ref={attachSberVideo}
               />
             </div>
@@ -803,7 +803,7 @@ export default function Home() {
                 src="/images/copilot4.webp"
                 alt=""
                 loading="lazy"
-                style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' }}
+                style={{ aspectRatio: '16 / 9', objectFit: 'cover' }}
               />
             </div>
             <p className="work-title">PO-Copilot</p>
@@ -825,7 +825,7 @@ export default function Home() {
               <video
                 src="/tj-720p.mp4"
                 autoPlay loop muted playsInline
-                style={{width:'100%',aspectRatio:'16 / 9',objectFit:'cover'}}
+                style={{aspectRatio:'16 / 9',objectFit:'cover'}}
                 ref={el => { if (el) { el.muted = true; el.play().catch(() => {}); bgVideosRef.current.add(el); } }}
               />
             </div>
@@ -837,7 +837,7 @@ export default function Home() {
                 src="/images/vacations-hub.webp"
                 alt=""
                 loading="lazy"
-                style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', objectPosition: 'top' }}
+                style={{ aspectRatio: '16 / 9', objectFit: 'cover', objectPosition: 'top' }}
               />
             </div>
             <p className="work-title">MTS Vacations</p>

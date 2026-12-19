@@ -587,10 +587,13 @@ body {
 }
 
 .work-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* One row of cases (desktop): cards are squeezed by default; the hovered one
+     widens smoothly and pushes its neighbours. Media inside keeps a fixed size
+     (--work-media-w) and is only cropped by the card, so nothing rescales on hover. */
+  --work-media-w: calc((100vw - 2 * var(--px)) * 0.27);
+  display: flex;
   gap: clamp(8px, 0.83vw, 12px);
-  align-items: start;
+  align-items: flex-start;
 }
 
 .work-item {
@@ -599,6 +602,8 @@ body {
   gap: 4px;
   text-decoration: none;
   color: inherit;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 /* ─── ENTRANCE REVEAL ────────────────────────────────────
@@ -653,13 +658,18 @@ html.entrance-ready [data-word] {
   opacity: 0;
   transform: translateY(48px);
   transition: opacity 0.9s cubic-bezier(0.215, 0.61, 0.355, 1),
-              transform 0.9s cubic-bezier(0.215, 0.61, 0.355, 1);
+              transform 0.9s cubic-bezier(0.215, 0.61, 0.355, 1),
+              flex-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.work-item:nth-child(1) { transition-delay: 0s; }
-.work-item:nth-child(2) { transition-delay: 0.1s; }
-.work-item:nth-child(3) { transition-delay: 0.2s; }
-.work-item:nth-child(4) { transition-delay: 0.3s; }
-.work-item:nth-child(5) { transition-delay: 0.4s; }
+/* Staggered entrance delays only — the hover widening (3rd value) starts at once */
+.work-item:nth-child(1) { transition-delay: 0s,   0s,   0s; }
+.work-item:nth-child(2) { transition-delay: 0.1s, 0.1s, 0s; }
+.work-item:nth-child(3) { transition-delay: 0.2s, 0.2s, 0s; }
+.work-item:nth-child(4) { transition-delay: 0.3s, 0.3s, 0s; }
+.work-item:nth-child(5) { transition-delay: 0.4s, 0.4s, 0s; }
+@media (hover: hover) and (min-width: 901px) {
+  .work-item:hover { flex-grow: 2.4; }
+}
 .work-grid.is-visible .work-item {
   opacity: 1;
   transform: none;
@@ -668,13 +678,16 @@ html.entrance-ready [data-word] {
 .work-thumb {
   background: var(--bg-darker);
   border-radius: 0.4rem;
-  padding: clamp(24px, 3.33vw, 48px) clamp(12px, 1.53vw, 22px);
+  padding: clamp(24px, 3.33vw, 48px) 0;
   overflow: hidden;
+  display: flex;
+  justify-content: center;
 }
 
 .work-thumb img,
 .work-thumb video {
-  width: 100%;
+  width: var(--work-media-w);
+  flex-shrink: 0;
   height: auto;
   display: block;
   border-radius: 0.4rem;
@@ -682,6 +695,8 @@ html.entrance-ready [data-word] {
 
 /* Vibes thumb — lavender container inside the dark work-thumb, slide 1 video inset from the top */
 .work-thumb-vibes {
+  width: var(--work-media-w);
+  flex-shrink: 0;
   background: var(--accent-lavender);
   position: relative;
   aspect-ratio: 16 / 9;
@@ -1017,7 +1032,9 @@ html.entrance-ready [data-word] {
   .work-section-header { flex-direction: column; gap: 16px; padding-top: 90px; padding-bottom: 24px; }
   .work-section-labels { display: flex; flex-direction: row; gap: 4px; }
   .work-disciplines { align-items: flex-start; }
-  .work-grid { grid-template-columns: 1fr; gap: 8px; }
+  /* Phones/tablets: a plain column, media fills the card as before */
+  .work-grid { flex-direction: column; align-items: stretch; gap: 8px; --work-media-w: 100%; }
+  .work-thumb { padding: clamp(24px, 3.33vw, 48px) clamp(12px, 1.53vw, 22px); }
 
   /* Footer */
   .footer {
