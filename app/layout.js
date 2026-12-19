@@ -1,5 +1,6 @@
 import localFont from 'next/font/local';
 import { LangProvider } from '../context/LangContext';
+import Typograph from '../components/Typograph';
 import './globals.css';
 
 const uiFont = localFont({
@@ -40,6 +41,7 @@ export default function RootLayout({ children }) {
     <html lang="ru" className={`${uiFont.variable} ${fkRaster.variable} ${forum.variable}`}>
       <body>
         <LangProvider>{children}</LangProvider>
+        <Typograph />
       </body>
     </html>
   );

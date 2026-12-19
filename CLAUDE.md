@@ -26,6 +26,10 @@ The site is also deployed to Vercel; the stable Git Branch URL pattern is `arsen
 - **NEVER start the local dev server (`npm run dev`) or run `npm install`** unless there is no other way to diagnose a problem — and even then, ask the user for explicit permission first. The user reviews changes themselves via the Vercel preview deploy; a local run is redundant in almost all cases.
 - **Before running anything that could burn a large number of tokens** (large greps/diffs across many files, large MCP dumps, installs, builds, multi-step exploration of unfamiliar areas, etc.), warn the user first and get their go-ahead.
 
+## Typography
+
+- `lib/typograph.js` (installed site-wide by `components/Typograph.js` in `app/layout.js`) puts non-breaking spaces after 1–2-letter words and short prepositions/conjunctions (RU + EN), before dashes and particles, and between numbers and words, via a MutationObserver — so copy in `lib/i18n.js` and components is written with normal spaces. Inputs/code/contenteditable are skipped; `data-no-typograph` opts an element out. `FKRasterGrotesk` has no U+00A0 glyph — it is only used for one-line labels, keep it that way or the fallback font's space will show.
+
 ## Vacations case (`app/vacations`)
 
 - `public/vacations-demo/` is a static copy of the public showcase build of the vacation-service prototype (repo arsen2317/vacations, `npm run build:showcase` → copy `dist-showcase/` here). The real prototype on its subdomain stays behind a password; this copy has no KPI part, no AI API and no real data. Open it as `/vacations-demo/index.html` (`?lang=en` for English) — Next does not serve `index.html` for a bare folder. Screens in `public/images/vacations-*.webp` were captured from that build.
