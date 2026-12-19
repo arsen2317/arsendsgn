@@ -759,7 +759,11 @@ export default function Home() {
         <div className="dark-row">
           <div className="dark-desc">
             <div className="dark-desc-inner">
-              <p>{tr.about.desc}</p>
+              <p>
+                {tr.about.desc[0]}
+                <a href="https://t.me/arsenprodsgn" target="_blank" rel="noopener noreferrer">{tr.about.desc[1]}</a>
+                {tr.about.desc[2]}
+              </p>
             </div>
           </div>
           <video
