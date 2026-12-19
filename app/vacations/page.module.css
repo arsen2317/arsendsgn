@@ -432,23 +432,6 @@
   border: 0;
 }
 
-.demoCta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.8rem;
-  margin-top: 1.2rem;
-}
-
-.demoHint {
-  font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
-  font-size: 1.2rem;
-  line-height: 1.4;
-  color: var(--text-primary);
-  opacity: 0.6;
-  max-width: 32rem;
-}
-
 /* Intro slide — CTA laid over the screenshot */
 .demoCover {
   position: absolute;
@@ -565,11 +548,6 @@
 
 .mobileDemo {
   display: none;
-}
-
-/* Short laptop screens: keep the fixed-height left column from overflowing */
-@media (max-height: 760px) and (min-width: 901px) {
-  .demoHint { display: none; }
 }
 
 @media (max-width: 900px) {

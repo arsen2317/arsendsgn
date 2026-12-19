@@ -356,15 +356,6 @@ export default function VacationsCase() {
                 </span>
               ))}
             </div>
-
-            <div className={styles.demoCta} data-subtitle>
-              <div className="badge-wrap">
-                <button type="button" className={`badge yellow ${styles.ctaBadge}`} onClick={openDemo} onMouseEnter={playFx}>
-                  <ST>{cv.cta} ↗</ST>
-                </button>
-              </div>
-              <p className={styles.demoHint}>{cv.ctaHint}</p>
-            </div>
           </div>
 
           <div className={`${styles.leftDesc} ${!textVisible ? styles.leftDescHidden : ''}`}>
