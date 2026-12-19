@@ -110,9 +110,52 @@ export default function Skills() {
         pointer.x = x; pointer.y = y; pointer.last = now; pointer.active = true;
       };
       const onLeave = () => { pointer.active = false; };
-      section.addEventListener('pointermove', onMove, { passive: true });
-      section.addEventListener('pointerleave', onLeave);
-      section.addEventListener('pointercancel', onLeave);
+      // Mouse and pen only: touch is handled by the touch listeners below
+      const onPointerMove = (e) => { if (e.pointerType !== 'touch') onMove(e); };
+      const onPointerLeave = (e) => { if (e.pointerType !== 'touch') onLeave(); };
+      section.addEventListener('pointermove', onPointerMove, { passive: true });
+      section.addEventListener('pointerleave', onPointerLeave);
+
+      /* ── Touch: a tap scatters the tags around the finger; a finger that starts on a tag
+         drags and throws them (the page does not scroll then); from empty space the page
+         scrolls as usual. Touch events keep coming during a scroll, unlike pointer events. ── */
+      let grabbing = false;
+      const scatter = (x, y) => {
+        bodies.forEach(({ body }) => {
+          const dx = body.position.x - x;
+          const dy = body.position.y - y;
+          const d = Math.hypot(dx, dy);
+          if (d > RADIUS) return;
+          const f = 1 - d / RADIUS;
+          const kick = 14 * f * f * (3 - 2 * f);
+          const nx = d > 0.001 ? dx / d : 0;
+          const ny = d > 0.001 ? dy / d : -1;
+          const cur = Body.getVelocity(body);
+          Body.setVelocity(body, { x: cur.x + nx * kick, y: cur.y + ny * kick - kick * 0.5 });
+          Body.setAngularVelocity(body, Body.getAngularVelocity(body) + (Math.random() - 0.5) * 0.2 * f);
+        });
+      };
+      const onTouchStart = (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        const r = section.getBoundingClientRect();
+        pointer.active = false; // fresh start, no velocity jump from the last touch
+        onMove(t);
+        pointer.vx = 0; pointer.vy = 0;
+        grabbing = !!(e.target instanceof Element && e.target.closest('[data-skill]'));
+        scatter(t.clientX - r.left, t.clientY - r.top);
+      };
+      const onTouchMove = (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        if (grabbing && e.cancelable) e.preventDefault();
+        onMove(t);
+      };
+      const onTouchEnd = () => { grabbing = false; onLeave(); };
+      section.addEventListener('touchstart', onTouchStart, { passive: true });
+      section.addEventListener('touchmove', onTouchMove, { passive: false });
+      section.addEventListener('touchend', onTouchEnd);
+      section.addEventListener('touchcancel', onTouchEnd);
 
       const MAX_V = 28;
       const stir = () => {
@@ -187,9 +230,12 @@ export default function Skills() {
         running = false;
         cancelAnimationFrame(rafId);
         visObserver.disconnect();
-        section.removeEventListener('pointermove', onMove);
-        section.removeEventListener('pointerleave', onLeave);
-        section.removeEventListener('pointercancel', onLeave);
+        section.removeEventListener('pointermove', onPointerMove);
+        section.removeEventListener('pointerleave', onPointerLeave);
+        section.removeEventListener('touchstart', onTouchStart);
+        section.removeEventListener('touchmove', onTouchMove);
+        section.removeEventListener('touchend', onTouchEnd);
+        section.removeEventListener('touchcancel', onTouchEnd);
         Engine.clear(engine);
       };
     };
