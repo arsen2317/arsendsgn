@@ -1017,7 +1017,7 @@ html.entrance-ready [data-word] {
   .menu-btn   { display: flex; }
 
   /* Hero */
-  .hero { padding: 32px var(--px) 80px; min-height: calc(100vh - 72px); min-height: calc(100dvh - 72px); }
+  .hero { padding: 32px var(--px) 80px; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); }
 
   .portrait-3d { width: 180px; height: 230px; }
 
@@ -1032,7 +1032,8 @@ html.entrance-ready [data-word] {
   .hero-exp span { font-size: 11px; }
 
   /* Dark section */
-  .dark-section { padding: 90px var(--px) 60px; gap: 40px; align-items: flex-start; min-height: 100vh; min-height: 100dvh; overflow: visible; overflow-x: clip; }
+  /* svh, not dvh: dvh changes while the browser bars hide/show on scroll, which made the gaps jump */
+  .dark-section { padding: 90px var(--px) 60px; gap: 40px; align-items: flex-start; min-height: 100vh; min-height: 100svh; overflow: visible; overflow-x: clip; }
   .dark-quote p { font-size: 24px; width: 100%; text-align: left; margin-left: 0; }
   .dark-row { display: block; height: auto; }
   .dark-desc { display: block; flex: none; overflow: visible; margin-bottom: 28px; }
