@@ -116,10 +116,8 @@ export default function Skills() {
       section.addEventListener('pointermove', onPointerMove, { passive: true });
       section.addEventListener('pointerleave', onPointerLeave);
 
-      /* ── Touch: a tap scatters the tags around the finger; a finger that starts on a tag
-         drags and throws them (the page does not scroll then); from empty space the page
-         scrolls as usual. Touch events keep coming during a scroll, unlike pointer events. ── */
-      let grabbing = false;
+      /* ── Touch: only a tap scatters the tags around the finger. Swipes are left alone,
+         so the page always scrolls normally through this section. ── */
       const scatter = (x, y) => {
         bodies.forEach(({ body }) => {
           const dx = body.position.x - x;
@@ -135,27 +133,27 @@ export default function Skills() {
           Body.setAngularVelocity(body, Body.getAngularVelocity(body) + (Math.random() - 0.5) * 0.2 * f);
         });
       };
+      let tap = null;
       const onTouchStart = (e) => {
         const t = e.touches[0];
-        if (!t) return;
-        const r = section.getBoundingClientRect();
-        pointer.active = false; // fresh start, no velocity jump from the last touch
-        onMove(t);
-        pointer.vx = 0; pointer.vy = 0;
-        grabbing = !!(e.target instanceof Element && e.target.closest('[data-skill]'));
-        scatter(t.clientX - r.left, t.clientY - r.top);
+        tap = e.touches.length === 1 && t ? { x: t.clientX, y: t.clientY, time: performance.now() } : null;
       };
       const onTouchMove = (e) => {
         const t = e.touches[0];
-        if (!t) return;
-        if (grabbing && e.cancelable) e.preventDefault();
-        onMove(t);
+        if (tap && t && Math.hypot(t.clientX - tap.x, t.clientY - tap.y) > 10) tap = null;
       };
-      const onTouchEnd = () => { grabbing = false; onLeave(); };
+      const onTouchEnd = () => {
+        if (tap && performance.now() - tap.time < 500) {
+          const r = section.getBoundingClientRect();
+          scatter(tap.x - r.left, tap.y - r.top);
+        }
+        tap = null;
+      };
+      const onTouchCancel = () => { tap = null; };
       section.addEventListener('touchstart', onTouchStart, { passive: true });
-      section.addEventListener('touchmove', onTouchMove, { passive: false });
-      section.addEventListener('touchend', onTouchEnd);
-      section.addEventListener('touchcancel', onTouchEnd);
+      section.addEventListener('touchmove', onTouchMove, { passive: true });
+      section.addEventListener('touchend', onTouchEnd, { passive: true });
+      section.addEventListener('touchcancel', onTouchCancel, { passive: true });
 
       const MAX_V = 28;
       const stir = () => {
@@ -235,7 +233,7 @@ export default function Skills() {
         section.removeEventListener('touchstart', onTouchStart);
         section.removeEventListener('touchmove', onTouchMove);
         section.removeEventListener('touchend', onTouchEnd);
-        section.removeEventListener('touchcancel', onTouchEnd);
+        section.removeEventListener('touchcancel', onTouchCancel);
         Engine.clear(engine);
       };
     };
