@@ -3,12 +3,21 @@ import { LangProvider } from '../context/LangContext';
 import Typograph from '../components/Typograph';
 import './globals.css';
 
+/* Trying Medeo Pixel (medeo-font 1.1.0, OFL, self-hosted like the other fonts) instead of
+   FFVIIVector. To go back, swap the two blocks: the old font file is still in public/fonts. */
 const uiFont = localFont({
-  src: '../public/fonts/FFVIIVector_x95.woff2',
+  src: '../public/fonts/MedeoPixelVariable.woff',
   variable: '--font-ui',
   display: 'swap',
-  declarations: [{ prop: 'size-adjust', value: '148%' }],
+  // Matches the cap height FFVIIVector had at 148%, so sizes across the site stay about the same
+  declarations: [{ prop: 'size-adjust', value: '115%' }],
 });
+// const uiFont = localFont({
+//   src: '../public/fonts/FFVIIVector_x95.woff2',
+//   variable: '--font-ui',
+//   display: 'swap',
+//   declarations: [{ prop: 'size-adjust', value: '148%' }],
+// });
 
 const fkRaster = localFont({
   src: '../public/fonts/FKRasterGrotesk.woff2',
