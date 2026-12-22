@@ -435,11 +435,13 @@ body {
   background: var(--bg-darker);
   display: flex;
   flex-direction: column;
-  gap: 88px;
+  /* Gap, bottom padding and row height shrink on short laptop screens so the whole
+     section (quote + bio + video) fits one screen and the bio is not pushed below the fold */
+  gap: clamp(32px, 6vh, 88px);
   align-items: flex-end;
   justify-content: space-between;
   overflow: hidden;
-  padding: 144px var(--px) 78px;
+  padding: 144px var(--px) clamp(40px, 6vh, 78px);
   min-height: 100vh;
 }
 
@@ -460,7 +462,7 @@ body {
 .dark-row {
   display: flex;
   gap: 100px;
-  height: clamp(220px, 40vh, 420px);
+  height: clamp(220px, 36vh, 420px);
   align-items: flex-end;
   width: 100%;
 }
