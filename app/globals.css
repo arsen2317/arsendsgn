@@ -667,12 +667,14 @@ body {
   /* One row of cases (desktop): cards are squeezed by default; the hovered one
      widens smoothly and pushes its neighbours. Media inside keeps a fixed size
      (--work-media-w), so nothing rescales on hover. It is sized to fit the narrowest
-     card (another card hovered: 1 / (count − 1 + 2.4) of the row) with --work-media-pad on
+     card (another card hovered: 1 / (count − 1 + hover-grow) of the row) with --work-media-pad on
      each side, so it is never cropped; on hover only the side space grows. */
   --work-gap: clamp(0.8rem, 0.83vw, 1.2rem);
   --work-media-pad: clamp(1.2rem, 1.11vw, 1.6rem);
   --work-count: 4;
-  --work-media-w: calc((100vw - 2 * var(--px) - (var(--work-count) - 1) * var(--work-gap)) / (var(--work-count) + 1.4) - 2 * var(--work-media-pad));
+  --work-hover-grow: 1.6;   /* the hovered card takes this many shares of the row, the others 1 */
+  --work-hover-max: 14rem;  /* and grows by this much at most */
+  --work-media-w: calc((100vw - 2 * var(--px) - (var(--work-count) - 1) * var(--work-gap)) / (var(--work-count) - 1 + var(--work-hover-grow)) - 2 * var(--work-media-pad));
   display: flex;
   gap: var(--work-gap);
   align-items: flex-start;
@@ -753,14 +755,14 @@ html.entrance-ready [data-word] {
 .work-item:nth-child(4) { transition-delay: 0.3s, 0.3s, 0s; }
 .work-item:nth-child(5) { transition-delay: 0.4s, 0.4s, 0s; }
 @media (hover: hover) and (min-width: 901px) {
-  /* The widening is capped: at most 24rem wider than a card's resting width, so on wide screens
-     the hovered card doesn't stretch into a long strip (up to ~1440px the cap doesn't bite) */
+  /* The widening is capped: at most --work-hover-max wider than a card's resting width, so on wide
+     screens the hovered card doesn't stretch into a long strip */
   /* .is-hover is set in app/page.js from the pointer's position on the resting grid (equal
      shares of the row), not by :hover: with :hover the widening card moved the border past the
      cursor, the neighbour took over, and the two kept swapping (and replaying the sound) */
   .work-item.is-hover {
-    flex-grow: 2.4;
-    max-width: calc((100vw - 2 * var(--px) - (var(--work-count) - 1) * var(--work-gap)) / var(--work-count) + 24rem);
+    flex-grow: var(--work-hover-grow);
+    max-width: calc((100vw - 2 * var(--px) - (var(--work-count) - 1) * var(--work-gap)) / var(--work-count) + var(--work-hover-max));
   }
 }
 .work-grid.is-visible .work-item {
