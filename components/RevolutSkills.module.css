@@ -14,11 +14,13 @@
   white-space: nowrap;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(3.1rem, 1.4vw + 2.3rem, 5.3rem);
-  line-height: 1;
   font-weight: 400;
   padding: 1.4rem 2.2rem;
   user-select: none;
   will-change: transform;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .hard {

@@ -43,9 +43,11 @@
 .caseTagText {
   font-size: clamp(3.3rem, 3.08rem + 0.5vw, 4.0rem);
   color: var(--text-primary);
-  line-height: 1;
   white-space: nowrap;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .subtitleBox {
@@ -60,8 +62,10 @@
 .subtitle {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(2.0rem, 0.6vw + 1.6rem, 2.5rem);
-  line-height: 1;
   color: var(--text-primary);
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .skillTags {
@@ -102,6 +106,8 @@
   color: var(--text-primary);
   line-height: 1.45;
   font-weight: 500;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .descList {
@@ -121,6 +127,8 @@
   font-weight: 500;
   padding-left: 1.4em;
   text-indent: -1.4em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .descList li::before {
@@ -319,6 +327,9 @@
   white-space: nowrap;
   text-decoration: none;
   transition: border-radius 0.5s cubic-bezier(0.19, 1, 0.22, 1) 0.15s;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .prototypeBtn:hover {
@@ -373,8 +384,10 @@
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(4.0rem, 2.18rem + 3.89vw, 7.5rem);
   color: var(--text-primary);
-  line-height: 1;
   white-space: nowrap;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .outroCycling {
@@ -411,6 +424,9 @@
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: 1.7rem;
   color: var(--text-light);
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .counterSep,
@@ -532,7 +548,9 @@
     color: var(--text-primary);
     line-height: 1.45;
     font-weight: 500;
-  }
+  letter-spacing: normal;
+  --ls: normal;
+}
 
   .mobileDesc .descList li {
     font-size: 1.6rem;

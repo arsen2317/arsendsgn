@@ -58,7 +58,12 @@ body {
   color: var(--text-primary);
   padding-top: 104px;
   overflow-x: hidden;
+  line-height: 0.9;
 }
+
+/* Pixel font (FK Raster): tight tracking everywhere it is inherited. :where() keeps it at zero
+   specificity, so class rules win; Forum text rules set --ls: normal, which their children inherit. */
+:where(body *) { letter-spacing: var(--ls, -0.1em); }
 
 /* ─── HEADER ──────────────────────────────────────────── */
 .header {
@@ -94,11 +99,13 @@ body {
   font-size: 12px;
   color: var(--text-primary);
   text-transform: uppercase;
-  letter-spacing: -0.32px;
   cursor: pointer;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   position: relative;
   overflow: hidden;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .logo {
@@ -113,7 +120,6 @@ body {
   font-size: 12px;
   color: var(--text-light);
   text-transform: uppercase;
-  letter-spacing: -0.32px;
   white-space: nowrap;
   border: none;
   cursor: pointer;
@@ -122,6 +128,9 @@ body {
   text-decoration: none;
   --h: 38px;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 .logo:hover { border-radius: var(--r-lg); transition-delay: 0s; }
 .logo .st-wrap { height: 1.3em; }
@@ -149,10 +158,12 @@ body {
   cursor: pointer;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: 1.3rem;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: rgba(250, 246, 239, 0.4);
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .lang-toggle:hover {
@@ -184,6 +195,9 @@ body {
   cursor: pointer;
   font-family: var(--font-raster), ui-sans-serif, system-ui, sans-serif;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 .header-back:hover { border-radius: var(--r-lg); transition-delay: 0s; }
 
@@ -200,7 +214,6 @@ body {
   font-size: 13px;
   color: var(--text-primary);
   text-transform: uppercase;
-  letter-spacing: 0.68px;
   white-space: nowrap;
   cursor: pointer;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
@@ -208,6 +221,9 @@ body {
   text-decoration: none;
   --h: 38px;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 .nav-item.square { border-radius: var(--r-xs); }
 .nav-item.pill   { border-radius: var(--r-lg); }
@@ -240,13 +256,15 @@ body {
   font-size: 13px;
   color: var(--text-primary);
   text-transform: uppercase;
-  letter-spacing: -0.32px;
   white-space: nowrap;
   background: transparent;
   border: none;
   cursor: pointer;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   transition: opacity 0.2s ease, color 0.3s ease;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 .header-hint:hover { opacity: 0.55; }
 .header-hint--reset { color: var(--text-primary); font-weight: 500; }
@@ -338,7 +356,7 @@ body {
 .tag.square.glass .tag-xl,
 .tag.pill.glass .tag-xl,
 .tag.pill.pink .tag-lg,
-.tag.pill.lavender .tag-lg { letter-spacing: -1.6px; }
+.tag.pill.lavender .tag-lg { letter-spacing: -0.1em; }
 .tag.glass {
   background: rgba(241, 237, 231, 0.3);
   backdrop-filter: blur(5px);
@@ -353,23 +371,23 @@ body {
 
 .tag-xl {
   font-size: clamp(36px, 4vw + 18px, 72px);
-  letter-spacing: -7.6px;
+  letter-spacing: -0.1em;
   color: var(--text-primary);
   text-align: center;
   white-space: nowrap;
   text-transform: capitalize;
-  line-height: 1;
+  line-height: 0.9;
   position: relative;
   z-index: 1;
 }
 .tag-lg {
   font-size: clamp(26px, 2.5vw + 14px, 48px);
-  letter-spacing: -4.6px;
+  letter-spacing: -0.1em;
   color: var(--text-primary);
   text-align: center;
   white-space: nowrap;
   text-transform: capitalize;
-  line-height: 1;
+  line-height: 0.9;
   position: relative;
   z-index: 1;
 }
@@ -403,7 +421,9 @@ body {
 .hero-socials .badge {
   font-family: var(--font-raster), ui-sans-serif, system-ui, sans-serif;
   font-size: 12px;
-  letter-spacing: -0.32px;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .badge {
@@ -417,16 +437,18 @@ body {
   font-size: 11px;
   white-space: nowrap;
   color: var(--bg-dark);
-  line-height: 1;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   cursor: pointer;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 .badge .st-wrap { height: 1.3em; }
 .badge .st > span { height: 1.3em; display: flex; align-items: center; flex-shrink: 0; }
 .badge:hover .st  { transform: translateY(-50%); }
 .badge.yellow  { background: var(--accent-yellow); transition: opacity 0.2s ease; }
 .badge--fade   { opacity: 0; }
-.badge.button  { background: var(--bg-button); font-size: 12px; letter-spacing: 0.2px; }
+.badge.button  { background: var(--bg-button); font-size: 12px; letter-spacing: -0.1em; }
 .badge.primary { background: var(--bg-primary); }
 .badge-wrap { display: flex; align-items: flex-start; }
 
@@ -451,12 +473,14 @@ body {
   font-size: clamp(3.6rem, 3.6rem + 0vw, 3.6rem);
   font-weight: normal;
   font-variation-settings: "pxls" 30, "jnts" 100;
-  line-height: 1.4;
   color: var(--text-light);
   text-align: right;
   width: calc(50% - 50px);
   margin-left: auto;
   margin-right: 0;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .dark-row {
@@ -494,6 +518,8 @@ body {
   font-size: clamp(22px, 1.1vw + 12px, 32px);
   color: var(--text-light);
   line-height: 1.2;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 /* "(for Revolut)" CTA — same shape/animation as .logo, inverted to light bg / dark text */
@@ -509,13 +535,15 @@ body {
   font-size: 12px;
   color: var(--text-primary);
   text-transform: uppercase;
-  letter-spacing: -0.32px;
   white-space: nowrap;
   text-decoration: none;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   overflow: hidden;
   --h: 38px;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 .about-cta:hover { border-radius: var(--r-lg); transition-delay: 0s; }
 .about-cta .st-wrap { height: 1.3em; }
@@ -568,8 +596,8 @@ body {
 
 .work-label-tag .tag-xl {
   font-size: inherit;
-  letter-spacing: normal;
-  line-height: 1.1;
+  letter-spacing: -0.1em;
+  line-height: 0.9;
   font-weight: 400;
   font-variation-settings: "pxls" 30, "jnts" 100;
   text-transform: none;
@@ -598,6 +626,9 @@ body {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   white-space: nowrap;
   cursor: default;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .work-grid {
@@ -742,10 +773,12 @@ html.entrance-ready [data-word] {
   color: var(--text-light);
   border-radius: var(--r-pill);
   font-size: 12px;
-  line-height: 1;
   padding: 6px 10px;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   white-space: nowrap;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .case-desc { overflow: hidden; }
@@ -756,6 +789,8 @@ html.entrance-ready [data-word] {
   color: var(--text-primary);
   width: 325px;
   line-height: 1.2;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 /* ─── SKILLS + FOOTER WRAPPER ────────────────────────── */
@@ -790,6 +825,9 @@ html.entrance-ready [data-word] {
   white-space: nowrap;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   background: var(--bg-secondary);
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 .footer-nav-item.square   { border-radius: var(--r-xs); }
 .footer-nav-item.lavender { border-radius: var(--r-lg); }
@@ -853,9 +891,11 @@ html.entrance-ready [data-word] {
   border-radius: 64px;
   font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: -0.32px;
   cursor: pointer;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 /* ── Nav — same nav-item components, stacked center ── */
@@ -909,7 +949,7 @@ html.entrance-ready [data-word] {
   height: 20px !important;
   font-size: 10px !important;
   padding: 0 10px !important;
-  letter-spacing: 0.4px !important;
+  letter-spacing: -0.1em !important;
   font-weight: 500 !important;
 }
 
@@ -918,7 +958,7 @@ html.entrance-ready [data-word] {
   height: 20px !important;
   font-size: 10px !important;
   padding: 0 10px !important;
-  letter-spacing: 0.4px !important;
+  letter-spacing: -0.1em !important;
   font-weight: 500 !important;
 }
 
@@ -928,7 +968,7 @@ html.entrance-ready [data-word] {
   font-size: 12px;
   color: var(--text-primary);
   text-decoration: none;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.1em;
   opacity: 0.65;
   transition: opacity 0.2s ease;
 }
@@ -942,7 +982,7 @@ html.entrance-ready [data-word] {
   font-size: 12px;
   color: var(--text-primary);
   text-decoration: none;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.1em;
   opacity: 0.65;
 }
 .menu-email:hover { opacity: 1; }
@@ -1024,8 +1064,8 @@ html.entrance-ready [data-word] {
   .portrait-3d { width: 180px; height: 230px; }
 
   .tag { padding: 14px 18px; }
-  .tag-xl { letter-spacing: -3px; }
-  .tag-lg { letter-spacing: -1.5px; }
+  .tag-xl { letter-spacing: -0.1em; }
+  .tag-lg { letter-spacing: -0.1em; }
 
   .hero-row { gap: 4px; flex-wrap: wrap; justify-content: center; }
   .hero-name { gap: 4px; }
@@ -1089,7 +1129,7 @@ html.entrance-ready [data-word] {
     --h: 60px;
     height: 60px;
     font-size: 25.4px;
-    letter-spacing: -0.763px;
+    letter-spacing: -0.1em;
     padding: 0 28px;
     width: auto;
   }
@@ -1165,9 +1205,11 @@ html.entrance-ready [data-word] {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--text-light);
   opacity: 0.4;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .terminal-esc-btn {
@@ -1182,11 +1224,13 @@ html.entrance-ready [data-word] {
   border-radius: var(--r-xs);
   font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
   cursor: pointer;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   opacity: 0.55;
   transition: opacity 0.2s ease;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 .terminal-esc-btn:hover { opacity: 1; }
 
@@ -1203,6 +1247,9 @@ html.entrance-ready [data-word] {
   font-size: 14px;
   color: var(--accent-yellow);
   flex-shrink: 0;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .terminal-input {
@@ -1213,6 +1260,9 @@ html.entrance-ready [data-word] {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: 14px;
   color: var(--text-light);
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 .terminal-input::placeholder { color: rgba(250,246,239,0.3); }
 
@@ -1226,10 +1276,12 @@ html.entrance-ready [data-word] {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--text-light);
   opacity: 0.3;
   margin-bottom: 4px;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .terminal-cmd {
@@ -1253,6 +1305,9 @@ html.entrance-ready [data-word] {
   font-size: 12px;
   color: var(--text-light);
   text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 .terminal-cmd-desc {
@@ -1260,6 +1315,9 @@ html.entrance-ready [data-word] {
   font-size: 11px;
   color: var(--text-light);
   opacity: 0.35;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  --ls: -0.1em;
 }
 
 @media (max-width: 900px) {
