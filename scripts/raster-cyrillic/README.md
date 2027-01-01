@@ -13,3 +13,13 @@ To change a letter: edit its rows in `cyr_bitmaps.py` (`#` = pixel, `.` = empty 
     python3 -I build.py FKRasterGrotesk-original.ttf ../../public/fonts/FKRasterGrotesk.ttf ../../public/fonts/FKRasterGrotesk.woff2
 
 (needs `fonttools` and `brotli`).
+
+## Variable font (axes pxls, jnts)
+
+The site loads `public/fonts/FKRasterGroteskVariable.woff2`, made from the Sharp build above by
+`make_variable.py`. It uses the hooks Sharp already carries: `pxls` rounds convex pixel corners
+(100 = half a pixel, a lone pixel becomes a dot), `jnts` rounds the inside corners at joints and
+diagonal steps. 0/0 is exactly Sharp. In CSS: `font-variation-settings: "pxls" 30, "jnts" 100;`.
+The maximum radii are `PIXEL_MAX` / `JOINT_MAX` at the top of the script. After `build.py`, run
+
+    python3 -I make_variable.py ../../public/fonts/FKRasterGrotesk.ttf /tmp/FKRasterGroteskVariable.ttf ../../public/fonts/FKRasterGroteskVariable.woff2

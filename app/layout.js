@@ -3,13 +3,14 @@ import { LangProvider } from '../context/LangContext';
 import Typograph from '../components/Typograph';
 import './globals.css';
 
-/* Main pixel font: FK Raster Grotesk Sharp with our Cyrillic (scripts/raster-cyrillic).
+/* Main pixel font: FK Raster Grotesk with our Cyrillic (scripts/raster-cyrillic), as a variable font
+   with the axes pxls (rounded pixel corners) and jnts (rounded joints), 0–100; default 0/0 = Sharp.
    At 100% its cap height equals what FFVIIVector had at size-adjust 148%, so every font-size
    in the CSS keeps the same visual size. The ascent/descent overrides copy FFVIIVector's line box
    (111% / 37% of the font size), so line heights and vertical positions stay as they were.
    Alternatives kept for a quick switch: FFVIIVector (size-adjust 148%), Medeo Pixel (115%). */
 const uiFont = localFont({
-  src: '../public/fonts/FKRasterGrotesk.woff2',
+  src: '../public/fonts/FKRasterGroteskVariable.woff2',
   variable: '--font-ui',
   display: 'swap',
   declarations: [
@@ -32,7 +33,7 @@ const uiFont = localFont({
 // });
 
 const fkRaster = localFont({
-  src: '../public/fonts/FKRasterGrotesk.woff2',
+  src: '../public/fonts/FKRasterGroteskVariable.woff2',
   variable: '--font-raster',
   display: 'swap',
 });
