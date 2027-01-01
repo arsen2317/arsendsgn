@@ -509,7 +509,6 @@ body {
 .dark-row {
   display: flex;
   gap: 10rem;
-  height: clamp(22rem, 36vh, 42rem);
   align-items: flex-end;
   width: 100%;
 }
@@ -582,7 +581,11 @@ body {
 
 .dark-img-placeholder {
   background: #9caab7;
-  height: 100%;
+  /* The video's own 16:9 where the screen has room for it; on low screens it is capped by the
+     height left under the quote (100vh − top padding − bottom padding − gap − ~3 quote lines),
+     so the section still fits one screen and the video is cropped top/bottom (object-fit: cover) */
+  aspect-ratio: 16 / 9;
+  max-height: max(22rem, calc(100vh - 14.4rem - clamp(4rem, 6vh, 7.8rem) - clamp(3.2rem, 6vh, 8.8rem) - 14rem));
   flex: 1 1 0;
   min-width: 0;
   border-radius: var(--r-xs);
