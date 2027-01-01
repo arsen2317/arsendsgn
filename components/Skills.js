@@ -106,20 +106,16 @@ export default function Skills() {
       /* ── Cursor "stirring" — tags near the pointer pick up its (smoothed) velocity,
          like a fluid being stirred, and spin a little depending on which side they are hit ── */
       const RADIUS = Math.max(160, Math.min(W, H) * 0.22); // influence radius, px
-      const pointer = { x: 0, y: 0, vx: 0, vy: 0, active: false, last: 0 };
+      /* Mouse events only store the position. Its velocity is measured once per physics step and
+         smoothed over time (not per event): mice send events at uneven rates (60…1000 Hz, in bursts),
+         which made the push jerky. */
+      const pointer = { x: 0, y: 0, sx: 0, sy: 0, vx: 0, vy: 0, active: false };
       const onMove = (e) => {
         const r = section.getBoundingClientRect();
-        const x = e.clientX - r.left;
-        const y = e.clientY - r.top;
-        const now = performance.now();
-        if (pointer.active) {
-          const dt = Math.max(now - pointer.last, 1);
-          // px per physics step (≈16.7 ms), low-pass filtered so jerky mice still feel smooth
-          const k = 0.35;
-          pointer.vx += ((x - pointer.x) / dt * 16.67 - pointer.vx) * k;
-          pointer.vy += ((y - pointer.y) / dt * 16.67 - pointer.vy) * k;
-        }
-        pointer.x = x; pointer.y = y; pointer.last = now; pointer.active = true;
+        pointer.x = e.clientX - r.left;
+        pointer.y = e.clientY - r.top;
+        if (!pointer.active) { pointer.sx = pointer.x; pointer.sy = pointer.y; }
+        pointer.active = true;
       };
       const onLeave = () => { pointer.active = false; };
       // Mouse and pen only: touch is handled by the touch listeners below
@@ -167,11 +163,19 @@ export default function Skills() {
       section.addEventListener('touchend', onTouchEnd, { passive: true });
       section.addEventListener('touchcancel', onTouchCancel, { passive: true });
 
-      const MAX_V = 28;
+      /* Calmer flight: a hit tag speeds up over a few frames instead of in one, and flies and spins
+         slower. Fast spins and one-frame jumps in speed read as judder and leave a trail. */
+      const MAX_V = 18;         // px per 16.7 ms
+      const MAX_DV = 1.6;       // max velocity change from the cursor per physics step
+      const MAX_SPIN = 0.09;    // rad per 16.7 ms
+      const POINTER_SMOOTH = 1 - Math.exp(-(1000 / 120) / 45); // ~45 ms time constant
       const stir = () => {
-        // Pointer velocity fades when the mouse stops, so resting tags settle instead of being pushed forever
-        pointer.vx *= 0.94;
-        pointer.vy *= 0.94;
+        // Pointer velocity (px per 16.7 ms) from its movement during this step; fades to 0 when it stops
+        const rawVx = pointer.active ? (pointer.x - pointer.sx) * (16.67 / (1000 / 120)) : 0;
+        const rawVy = pointer.active ? (pointer.y - pointer.sy) * (16.67 / (1000 / 120)) : 0;
+        pointer.sx = pointer.x; pointer.sy = pointer.y;
+        pointer.vx += (rawVx - pointer.vx) * POINTER_SMOOTH;
+        pointer.vy += (rawVy - pointer.vy) * POINTER_SMOOTH;
         if (!pointer.active) return;
         const speed = Math.hypot(pointer.vx, pointer.vy);
         if (speed < 0.05) return;
@@ -182,7 +186,7 @@ export default function Skills() {
           if (d > RADIUS) return;
           const f = 1 - d / RADIUS;
           const fall = f * f * (3 - 2 * f); // smoothstep falloff
-          const blend = 0.2 * fall;
+          const blend = 0.08 * fall;
           // Advect: pull the tag's velocity toward the pointer's velocity.
           // getVelocity/setVelocity work in px per 16.7 ms whatever the step size (body.velocity is per step)
           const cur = Body.getVelocity(body);
@@ -194,12 +198,17 @@ export default function Skills() {
             vx += (dx / d) * push;
             vy += (dy / d) * push;
           }
+          // Limit how much the cursor changes the velocity in one step, then the top speed
+          let ddx = vx - cur.x, ddy = vy - cur.y;
+          const dv = Math.hypot(ddx, ddy);
+          if (dv > MAX_DV) { ddx *= MAX_DV / dv; ddy *= MAX_DV / dv; }
+          vx = cur.x + ddx; vy = cur.y + ddy;
           const v = Math.hypot(vx, vy);
           if (v > MAX_V) { vx *= MAX_V / v; vy *= MAX_V / v; }
           Body.setVelocity(body, { x: vx, y: vy });
           // Spin: cross product of offset and pointer velocity
-          const spin = ((dx * pointer.vy - dy * pointer.vx) / (RADIUS * RADIUS)) * 0.5 * fall;
-          Body.setAngularVelocity(body, Math.max(-0.3, Math.min(0.3, Body.getAngularVelocity(body) * 0.95 + spin)));
+          const spin = ((dx * pointer.vy - dy * pointer.vx) / (RADIUS * RADIUS)) * 0.15 * fall;
+          Body.setAngularVelocity(body, Math.max(-MAX_SPIN, Math.min(MAX_SPIN, Body.getAngularVelocity(body) * 0.97 + spin)));
         });
       };
 
