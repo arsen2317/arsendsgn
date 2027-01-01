@@ -740,7 +740,12 @@ html.entrance-ready [data-word] {
 .work-item:nth-child(4) { transition-delay: 0.3s, 0.3s, 0s; }
 .work-item:nth-child(5) { transition-delay: 0.4s, 0.4s, 0s; }
 @media (hover: hover) and (min-width: 901px) {
-  .work-item:hover { flex-grow: 2.4; }
+  /* The widening is capped: at most 24rem wider than a card's resting width, so on wide screens
+     the hovered card doesn't stretch into a long strip (up to ~1440px the cap doesn't bite) */
+  .work-item:hover {
+    flex-grow: 2.4;
+    max-width: calc((100vw - 2 * var(--px) - 4 * var(--work-gap)) / 5 + 24rem);
+  }
 }
 .work-grid.is-visible .work-item {
   opacity: 1;
