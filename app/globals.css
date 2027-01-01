@@ -639,10 +639,14 @@ body {
 .work-grid {
   /* One row of cases (desktop): cards are squeezed by default; the hovered one
      widens smoothly and pushes its neighbours. Media inside keeps a fixed size
-     (--work-media-w) and is only cropped by the card, so nothing rescales on hover. */
-  --work-media-w: calc((100vw - 2 * var(--px)) * 0.27);
+     (--work-media-w), so nothing rescales on hover. It is sized to fit the narrowest
+     card (another card hovered: 1 / (4 + 2.4) of the row) with --work-media-pad on
+     each side, so it is never cropped; on hover only the side space grows. */
+  --work-gap: clamp(8px, 0.83vw, 12px);
+  --work-media-pad: clamp(12px, 1.11vw, 16px);
+  --work-media-w: calc((100vw - 2 * var(--px) - 4 * var(--work-gap)) / 6.4 - 2 * var(--work-media-pad));
   display: flex;
-  gap: clamp(8px, 0.83vw, 12px);
+  gap: var(--work-gap);
   align-items: flex-start;
 }
 
@@ -728,7 +732,7 @@ html.entrance-ready [data-word] {
 .work-thumb {
   background: var(--bg-darker);
   border-radius: 0.4rem;
-  padding: clamp(24px, 3.33vw, 48px) 0;
+  padding: clamp(20px, 2.22vw, 32px) 0;
   overflow: hidden;
   display: flex;
   justify-content: center;

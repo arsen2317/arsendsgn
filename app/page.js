@@ -71,6 +71,7 @@ export default function Home() {
   const drawingCanvasRef = useRef(null);
   const strokesRef = useRef([]);
   const fxRef = useRef(null);
+  const cardFxRef = useRef(null);
   const noireRef = useRef(null);
   const drawMusicRef = useRef(null);
   const fahhRef = useRef(null);
@@ -101,9 +102,12 @@ export default function Home() {
     const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
     const audio = new Audio(`${base}/fx.mp3`);
     fxRef.current = audio;
+    // Case cards: the same click a fourth lower (public/fx-card.mp3, made from fx.mp3)
+    const cardAudio = new Audio(`${base}/fx-card.mp3`);
+    cardFxRef.current = cardAudio;
 
     const unlock = () => {
-      audio.play().then(() => { audio.pause(); audio.currentTime = 0; }).catch(() => {});
+      for (const a of [audio, cardAudio]) a.play().then(() => { a.pause(); a.currentTime = 0; }).catch(() => {});
     };
     window.addEventListener('pointerdown', unlock, { once: true });
     window.addEventListener('keydown', unlock, { once: true });
@@ -116,6 +120,13 @@ export default function Home() {
   const playFx = () => {
     if (!fxRef.current) return;
     fxRef.current.cloneNode().play().catch(() => {});
+  };
+
+  /* Hover sound of the case cards — only where cards widen on hover (mouse, desktop) */
+  const playCardFx = () => {
+    if (!cardFxRef.current) return;
+    if (!window.matchMedia('(hover: hover) and (min-width: 901px)').matches) return;
+    cardFxRef.current.cloneNode().play().catch(() => {});
   };
 
   /* noire/draw/fahh are rarely used — fetch them on first actual use instead of on every page load */
@@ -790,7 +801,7 @@ export default function Home() {
           </div>
         </div>
         <div className="work-grid">
-          <a href="/sber" className="work-item">
+          <a href="/sber" className="work-item" onMouseEnter={playCardFx}>
             <div className="work-thumb">
               <video
                 poster="/sber-poster.webp"
@@ -801,7 +812,7 @@ export default function Home() {
             </div>
             <p className="work-title">Sber</p>
           </a>
-          <a href="/po-copilot" className="work-item">
+          <a href="/po-copilot" className="work-item" onMouseEnter={playCardFx}>
             <div className="work-thumb">
               <img
                 src="/images/copilot4.webp"
@@ -812,7 +823,7 @@ export default function Home() {
             </div>
             <p className="work-title">PO-Copilot</p>
           </a>
-          <a href="/vibes" className="work-item">
+          <a href="/vibes" className="work-item" onMouseEnter={playCardFx}>
             <div className="work-thumb">
               <div className="work-thumb-vibes">
                 <video
@@ -824,7 +835,7 @@ export default function Home() {
             </div>
             <p className="work-title">Vibes</p>
           </a>
-          <a href="/tj" className="work-item">
+          <a href="/tj" className="work-item" onMouseEnter={playCardFx}>
             <div className="work-thumb">
               <video
                 src="/tj-720p.mp4"
@@ -835,7 +846,7 @@ export default function Home() {
             </div>
             <p className="work-title">T-Journal</p>
           </a>
-          <a href="/vacations" className="work-item">
+          <a href="/vacations" className="work-item" onMouseEnter={playCardFx}>
             <div className="work-thumb">
               <img
                 src="/images/vacations-hub.webp"
