@@ -38,6 +38,7 @@
   will-change: transform;
   line-height: 0.9;
   letter-spacing: -0.1em;
+  font-variation-settings: "pxls" 30, "jnts" 100;
   --ls: -0.1em;
 }
 
@@ -87,6 +88,7 @@
     font-size: 1.4rem;
     letter-spacing: 0.04em; /* small on phones: small-text tracking and leading */
     line-height: 1.1;
+    font-variation-settings: normal; /* small on phones: plain Sharp */
     padding: 0.8rem 1.4rem;
   }
   .multiline { line-height: 1.1; }

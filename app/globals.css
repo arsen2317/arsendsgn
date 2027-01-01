@@ -358,7 +358,8 @@ body {
 .tag.square.glass .tag-xl,
 .tag.pill.glass .tag-xl,
 .tag.pill.pink .tag-lg,
-.tag.pill.lavender .tag-lg { letter-spacing: -0.1em; }
+.tag.pill.lavender .tag-lg { letter-spacing: -0.1em;
+ font-variation-settings: "pxls" 30, "jnts" 100; }
 .tag.glass {
   background: rgba(241, 237, 231, 0.3);
   backdrop-filter: blur(5px);
@@ -374,6 +375,7 @@ body {
 .tag-xl {
   font-size: clamp(36px, 4vw + 18px, 72px);
   letter-spacing: -0.1em;
+  font-variation-settings: "pxls" 30, "jnts" 100;
   color: var(--text-primary);
   text-align: center;
   white-space: nowrap;
@@ -385,6 +387,7 @@ body {
 .tag-lg {
   font-size: clamp(26px, 2.5vw + 14px, 48px);
   letter-spacing: -0.1em;
+  font-variation-settings: "pxls" 30, "jnts" 100;
   color: var(--text-primary);
   text-align: center;
   white-space: nowrap;
@@ -1066,8 +1069,10 @@ html.entrance-ready [data-word] {
   .portrait-3d { width: 180px; height: 230px; }
 
   .tag { padding: 14px 18px; }
-  .tag-xl { letter-spacing: -0.1em; }
-  .tag-lg { letter-spacing: -0.1em; }
+  .tag-xl { letter-spacing: -0.1em;
+ font-variation-settings: "pxls" 30, "jnts" 100; }
+  .tag-lg { letter-spacing: -0.1em;
+ font-variation-settings: "pxls" 30, "jnts" 100; }
 
   .hero-row { gap: 4px; flex-wrap: wrap; justify-content: center; }
   .hero-name { gap: 4px; }
@@ -1132,6 +1137,7 @@ html.entrance-ready [data-word] {
     height: 60px;
     font-size: 25.4px;
     letter-spacing: -0.1em;
+    font-variation-settings: "pxls" 30, "jnts" 100;
     line-height: 0.9;
     padding: 0 28px;
     width: auto;

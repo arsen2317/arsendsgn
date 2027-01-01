@@ -45,6 +45,7 @@
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   line-height: 0.9;
   letter-spacing: -0.1em;
+  font-variation-settings: "pxls" 30, "jnts" 100;
   --ls: -0.1em;
 }
 
