@@ -318,8 +318,10 @@ body {
 
 .portrait-3d {
   position: relative;
-  width: 24rem;
-  height: 30rem;
+  /* Grows with the screen like the hero name (24rem at 1350px → 32rem at 1920px, then with the rem
+     above 1920px); on low screens the growth is held back by the height, never below 24rem */
+  width: clamp(24rem, min(14vw + 5.05rem, 30vh), 32rem);
+  aspect-ratio: 4 / 5;
 }
 
 .portrait-3d canvas {
