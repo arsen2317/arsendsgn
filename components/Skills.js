@@ -27,19 +27,29 @@ const SOFT = [
 export default function Skills() {
   const { lang } = useLang();
   const tr = t[lang];
+  const tags = tr.skills.tags || {};
   const sectionRef = useRef(null);
   const startedRef = useRef(false);
   const cleanupRef = useRef(null);
+  const relayoutRef = useRef(null);
+
+  // After the texts are re-rendered in the new language, resize the physics bodies
+  useEffect(() => {
+    const id = requestAnimationFrame(() => relayoutRef.current?.());
+    return () => cancelAnimationFrame(id);
+  }, [lang]);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+    // Load the physics library in advance, so the tags start falling as soon as the section shows up
+    const matterPromise = import('matter-js');
 
     const startPhysics = async () => {
       if (startedRef.current) return;
       startedRef.current = true;
 
-      const Matter = await import('matter-js');
+      const Matter = await matterPromise;
       const { Engine, Bodies, Body, Composite } = Matter;
 
       const W = section.offsetWidth;
@@ -52,24 +62,24 @@ export default function Skills() {
       const bodies = [];
 
       const elements = section.querySelectorAll('[data-skill]');
+      const makeBody = (x, y, w, h, isSoft, angle) => Bodies.rectangle(x, y, w, h, {
+        chamfer: { radius: isSoft ? h / 2 : 6 },
+        restitution: 0.25,
+        friction: 0.8,
+        frictionAir: 0.015,
+        angle,
+      });
 
       elements.forEach((el) => {
         const w = el.offsetWidth;
         const h = el.offsetHeight;
         const isSoft = el.dataset.type === 'soft';
-        const chamfer = isSoft ? h / 2 : 6;
 
         const x = W / 2 + (Math.random() - 0.5) * W * 0.6;
         // Spawn above the visible viewport top, not above the section top
         const y = -sectionTopFromViewport - h - Math.random() * window.innerHeight * 0.6;
 
-        const body = Bodies.rectangle(x, y, w, h, {
-          chamfer: { radius: chamfer },
-          restitution: 0.25,
-          friction: 0.8,
-          frictionAir: 0.015,
-          angle: (Math.random() - 0.5) * 0.8,
-        });
+        const body = makeBody(x, y, w, h, isSoft, (Math.random() - 0.5) * 0.8);
 
         // Varied horizontal velocity to prevent lockstep falling
         Body.setVelocity(body, {
@@ -78,7 +88,7 @@ export default function Skills() {
         });
 
         Composite.add(engine.world, body);
-        bodies.push({ body, el, w, h });
+        bodies.push({ body, el, w, h, px: x, py: y, pa: body.angle });
         // Position only through transform (GPU compositing, no layout per frame)
         el.style.left = '0px';
         el.style.top = '0px';
@@ -203,15 +213,24 @@ export default function Skills() {
         lastT = now;
         let steps = 0;
         while (acc >= STEP && steps < 8) {
+          // Remember the state before the step, to draw between the last two steps
+          for (const b of bodies) { b.px = b.body.position.x; b.py = b.body.position.y; b.pa = b.body.angle; }
           stir();
           Engine.update(engine, STEP);
           acc -= STEP;
           steps++;
         }
-        bodies.forEach(({ body, el, w, h }) => {
-          const { x, y } = body.position;
-          el.style.transform = `translate3d(${x - w / 2}px, ${y - h / 2}px, 0) rotate(${body.angle}rad)`;
-        });
+        /* Interpolate between the previous and the current physics step. Without it a display whose
+           rate isn't a multiple of the step (75/90/100/144 Hz) gets 0 steps on some frames and 2 on
+           others, and the falling tags judder although the CPU is idle. */
+        const a = acc / STEP;
+        for (const b of bodies) {
+          const { body, el, w, h } = b;
+          const x = b.px + (body.position.x - b.px) * a;
+          const y = b.py + (body.position.y - b.py) * a;
+          const ang = b.pa + (body.angle - b.pa) * a;
+          el.style.transform = `translate3d(${(x - w / 2).toFixed(2)}px, ${(y - h / 2).toFixed(2)}px, 0) rotate(${ang.toFixed(4)}rad)`;
+        }
         if (running) rafId = requestAnimationFrame(frame);
       };
       rafId = requestAnimationFrame(frame);
@@ -224,7 +243,25 @@ export default function Skills() {
       });
       visObserver.observe(section);
 
+      /* Language switch: the tag texts change width, so each body is rebuilt with the new size
+         at the same place, angle and speed — the pile stays where it is */
+      relayoutRef.current = () => {
+        for (const b of bodies) {
+          const w = b.el.offsetWidth;
+          const h = b.el.offsetHeight;
+          if (w === b.w && h === b.h) continue;
+          const old = b.body;
+          const nb = makeBody(old.position.x, old.position.y, w, h, b.el.dataset.type === 'soft', old.angle);
+          Body.setVelocity(nb, Body.getVelocity(old));
+          Body.setAngularVelocity(nb, Body.getAngularVelocity(old));
+          Composite.remove(engine.world, old);
+          Composite.add(engine.world, nb);
+          b.body = nb; b.w = w; b.h = h;
+        }
+      };
+
       cleanupRef.current = () => {
+        relayoutRef.current = null;
         running = false;
         cancelAnimationFrame(rafId);
         visObserver.disconnect();
@@ -262,17 +299,19 @@ export default function Skills() {
           );
         }
         const key = Array.isArray(s) ? s.join(' ') : s;
+        const label = tags[key] ?? s;
         return (
-          <span key={key} className={`${styles.hard} ${Array.isArray(s) ? styles.multiline : ''}`} data-skill={key} data-type="hard">
-            {Array.isArray(s) ? <>{s[0]}<br />{s[1]}</> : s}
+          <span key={key} className={`${styles.hard} ${Array.isArray(label) ? styles.multiline : ''}`} data-skill={key} data-type="hard">
+            {Array.isArray(label) ? <>{label[0]}<br />{label[1]}</> : label}
           </span>
         );
       })}
       {SOFT.map(s => {
         const key = Array.isArray(s) ? s.join(' ') : s;
+        const label = tags[key] ?? s;
         return (
-          <span key={key} className={`${styles.soft} ${Array.isArray(s) ? styles.multiline : ''}`} data-skill={key} data-type="soft">
-            {Array.isArray(s) ? <>{s[0]}<br />{s[1]}</> : s}
+          <span key={key} className={`${styles.soft} ${Array.isArray(label) ? styles.multiline : ''}`} data-skill={key} data-type="soft">
+            {Array.isArray(label) ? <>{label[0]}<br />{label[1]}</> : label}
           </span>
         );
       })}
