@@ -149,11 +149,36 @@ export default function Home() {
     return () => ro.disconnect();
   }, []);
 
-  /* Hover sound of the case cards — only where cards widen on hover (mouse, desktop) */
+  /* Hover sound of the case cards */
   const playCardFx = () => {
     if (!cardFxRef.current) return;
-    if (!window.matchMedia('(hover: hover) and (min-width: 901px)').matches) return;
     cardFxRef.current.cloneNode().play().catch(() => {});
+  };
+
+  /* Which case card is "hovered" (it widens, .is-hover) is decided by the pointer's position on the
+     resting grid (the row split into equal shares), not by the cards' current widths. Otherwise
+     the widening card pushed the border past the cursor, the neighbour took over, and they kept
+     swapping, replaying the sound. The sound plays once per change of card. Mouse + desktop only. */
+  const workGridRef = useRef(null);
+  const hoverIdxRef = useRef(-1);
+  const setCardHover = (idx) => {
+    if (idx === hoverIdxRef.current) return;
+    hoverIdxRef.current = idx;
+    const items = workGridRef.current ? workGridRef.current.querySelectorAll(':scope > .work-item') : [];
+    items.forEach((el, i) => el.classList.toggle('is-hover', i === idx));
+    if (idx >= 0) playCardFx();
+  };
+  const onWorkGridMove = (e) => {
+    if (e.pointerType === 'touch') return;
+    if (!window.matchMedia('(hover: hover) and (min-width: 901px)').matches) { setCardHover(-1); return; }
+    const grid = workGridRef.current;
+    if (!grid) return;
+    const n = grid.querySelectorAll(':scope > .work-item').length;
+    const r = grid.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    if (x < 0 || x >= r.width || y < 0 || y >= r.height) { setCardHover(-1); return; }
+    setCardHover(Math.min(n - 1, Math.floor((x / r.width) * n)));
   };
 
   /* noire/draw/fahh are rarely used — fetch them on first actual use instead of on every page load */
@@ -827,8 +852,8 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div className="work-grid">
-          <a href="/sber" className="work-item" onMouseEnter={playCardFx}>
+        <div className="work-grid" ref={workGridRef} onPointerMove={onWorkGridMove} onPointerLeave={() => setCardHover(-1)}>
+          <a href="/sber" className="work-item">
             <div className="work-thumb">
               <video
                 poster="/sber-poster.webp"
@@ -839,7 +864,7 @@ export default function Home() {
             </div>
             <p className="work-title">Sber</p>
           </a>
-          <a href="/po-copilot" className="work-item" onMouseEnter={playCardFx}>
+          <a href="/po-copilot" className="work-item">
             <div className="work-thumb">
               <img
                 src="/images/copilot4.webp"
@@ -850,7 +875,7 @@ export default function Home() {
             </div>
             <p className="work-title">PO-Copilot</p>
           </a>
-          <a href="/vibes" className="work-item" onMouseEnter={playCardFx}>
+          <a href="/vibes" className="work-item">
             <div className="work-thumb">
               <div className="work-thumb-vibes">
                 <video
@@ -862,7 +887,7 @@ export default function Home() {
             </div>
             <p className="work-title">Vibes</p>
           </a>
-          <a href="/tj" className="work-item" onMouseEnter={playCardFx}>
+          <a href="/tj" className="work-item">
             <div className="work-thumb">
               <video
                 src="/tj-720p.mp4"
@@ -873,7 +898,7 @@ export default function Home() {
             </div>
             <p className="work-title">T-Journal</p>
           </a>
-          <a href="/vacations" className="work-item" onMouseEnter={playCardFx}>
+          <a href="/vacations" className="work-item">
             <div className="work-thumb">
               <img
                 src="/images/vacations-hub.webp"
