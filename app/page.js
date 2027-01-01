@@ -102,7 +102,7 @@ export default function Home() {
     const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
     const audio = new Audio(`${base}/fx.mp3`);
     fxRef.current = audio;
-    // Case cards: the same click a fourth lower (public/fx-card.mp3, made from fx.mp3)
+    // Case cards: their own hover sound (public/fx-card.mp3)
     const cardAudio = new Audio(`${base}/fx-card.mp3`);
     cardFxRef.current = cardAudio;
 
