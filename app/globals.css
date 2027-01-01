@@ -144,7 +144,7 @@ body {
 .logo:hover { border-radius: var(--r-lg); transition-delay: 0s; }
 .logo .st-wrap { height: 1.3em; }
 .logo .st > span { height: 1.3em; }
-.logo:hover .st { transform: translateY(-50%); }
+.logo:hover .st { transform: translateY(-1.7em); }
 
 /* Groups logo + ← back button on case pages */
 .header-logo-group {
@@ -250,11 +250,13 @@ body {
 
 /* Vertical scroll text — clipped at text height, not button height */
 .st-wrap { overflow: hidden; line-height: 1; display: block; }
-.st { display: flex; flex-direction: column; transition: transform 0.7s cubic-bezier(0.19,1,0.22,1); }
+/* The two copies are 0.4em apart, so marks above capitals of the lower copy (Й, Ё) don't peek into
+   the 1.3em window; on hover the column moves by one copy + gap = 1.7em */
+.st { display: flex; flex-direction: column; gap: 0.4em; transition: transform 0.7s cubic-bezier(0.19,1,0.22,1); }
 .st > span { display: flex; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1; }
 .nav-item .st-wrap { height: 1.3em; }
 .nav-item .st > span { height: 1.3em; }
-.nav-item:hover .st  { transform: translateY(-50%); }
+.nav-item:hover .st  { transform: translateY(-1.7em); }
 
 .header-hint {
   display: flex;
@@ -466,7 +468,7 @@ body {
 }
 .badge .st-wrap { height: 1.3em; }
 .badge .st > span { height: 1.3em; display: flex; align-items: center; flex-shrink: 0; }
-.badge:hover .st  { transform: translateY(-50%); }
+.badge:hover .st  { transform: translateY(-1.7em); }
 .badge.yellow  { background: var(--accent-yellow); transition: opacity 0.2s ease; }
 .badge--fade   { opacity: 0; }
 .badge.button  { background: var(--bg-button); font-size: 1.2rem; letter-spacing: 0.04em; }
@@ -569,7 +571,7 @@ body {
 .about-cta:hover { border-radius: var(--r-lg); transition-delay: 0s; }
 .about-cta .st-wrap { height: 1.3em; }
 .about-cta .st > span { height: 1.3em; }
-.about-cta:hover .st { transform: translateY(-50%); }
+.about-cta:hover .st { transform: translateY(-1.7em); }
 .about-cta-arrow {
   display: flex;
   font-size: 1.4rem;
