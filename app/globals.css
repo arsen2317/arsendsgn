@@ -753,7 +753,10 @@ html.entrance-ready [data-word] {
 @media (hover: hover) and (min-width: 901px) {
   /* The widening is capped: at most 24rem wider than a card's resting width, so on wide screens
      the hovered card doesn't stretch into a long strip (up to ~1440px the cap doesn't bite) */
-  .work-item:hover {
+  /* .is-hover is set in app/page.js from the pointer's position on the resting grid (equal
+     shares of the row), not by :hover: with :hover the widening card moved the border past the
+     cursor, the neighbour took over, and the two kept swapping (and replaying the sound) */
+  .work-item.is-hover {
     flex-grow: 2.4;
     max-width: calc((100vw - 2 * var(--px) - (var(--work-count) - 1) * var(--work-gap)) / var(--work-count) + 24rem);
   }
