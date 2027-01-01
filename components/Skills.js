@@ -17,6 +17,8 @@ const HARD = [
   'CJM', 'JTBD',
   { icon: true, key: 'Claude Code', src: `${base}/images/claude.svg`, alt: 'Claude Code' },
   'A/B Testing', 'Accessibility',
+  { icon: true, key: 'Photoshop', src: `${base}/images/photoshop.svg`, alt: 'Photoshop' },
+  { icon: true, key: 'Blender', src: `${base}/images/blender.svg`, alt: 'Blender' },
 ];
 
 const SOFT = [
