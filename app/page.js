@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Skills from '../components/Skills';
 import SiteHeader from '../components/SiteHeader';
@@ -121,6 +121,30 @@ export default function Home() {
     if (!fxRef.current) return;
     fxRef.current.cloneNode().play().catch(() => {});
   };
+
+  /* Hero: when the name block and the bottom items (experience, socials) fit on one horizontal line,
+     the name block drops so its bottom lines up with theirs (.hero--aligned). Otherwise it stays centred.
+     Only horizontal extents are compared, so toggling the class can't change the result. */
+  useLayoutEffect(() => {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const name = hero.querySelector('.hero-name');
+    const exp = hero.querySelector('.hero-exp');
+    const socials = hero.querySelector('.hero-socials');
+    if (!name || !exp || !socials) return;
+    const GAP = 24;
+    const update = () => {
+      const n = name.getBoundingClientRect();
+      const fits = window.innerWidth > 900
+        && n.left - exp.getBoundingClientRect().right >= GAP
+        && socials.getBoundingClientRect().left - n.right >= GAP;
+      hero.classList.toggle('hero--aligned', fits);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    [hero, name, exp, socials].forEach(el => ro.observe(el));
+    return () => ro.disconnect();
+  }, []);
 
   /* Hover sound of the case cards — only where cards widen on hover (mouse, desktop) */
   const playCardFx = () => {

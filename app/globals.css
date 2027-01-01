@@ -286,6 +286,14 @@ body {
   min-height: calc(100vh - 104px);
 }
 
+/* Wide screens (class set in app/page.js when everything fits on one line): the name block sits
+   at the bottom, its lower edge on the same line as the bottom of .hero-exp / .hero-socials
+   (.hero-bottom is 90px tall with its 20px-high items at the top → 70px from the hero's bottom). */
+.hero.hero--aligned {
+  justify-content: flex-end;
+  padding-bottom: 70px;
+}
+
 .portrait-wrap {
   margin-bottom: -80px;
   position: relative;
