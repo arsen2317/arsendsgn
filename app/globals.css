@@ -665,15 +665,19 @@ body {
   /* One row of cases (desktop): cards are squeezed by default; the hovered one
      widens smoothly and pushes its neighbours. Media inside keeps a fixed size
      (--work-media-w), so nothing rescales on hover. It is sized to fit the narrowest
-     card (another card hovered: 1 / (4 + 2.4) of the row) with --work-media-pad on
+     card (another card hovered: 1 / (count − 1 + 2.4) of the row) with --work-media-pad on
      each side, so it is never cropped; on hover only the side space grows. */
   --work-gap: clamp(0.8rem, 0.83vw, 1.2rem);
   --work-media-pad: clamp(1.2rem, 1.11vw, 1.6rem);
-  --work-media-w: calc((100vw - 2 * var(--px) - 4 * var(--work-gap)) / 6.4 - 2 * var(--work-media-pad));
+  --work-count: 4;
+  --work-media-w: calc((100vw - 2 * var(--px) - (var(--work-count) - 1) * var(--work-gap)) / (var(--work-count) + 1.4) - 2 * var(--work-media-pad));
   display: flex;
   gap: var(--work-gap);
   align-items: flex-start;
 }
+
+/* Number of cases in the row (4 by default, 5 when a fifth card is there) */
+.work-grid:has(> .work-item:nth-child(5)) { --work-count: 5; }
 
 .work-item {
   display: flex;
@@ -751,7 +755,7 @@ html.entrance-ready [data-word] {
      the hovered card doesn't stretch into a long strip (up to ~1440px the cap doesn't bite) */
   .work-item:hover {
     flex-grow: 2.4;
-    max-width: calc((100vw - 2 * var(--px) - 4 * var(--work-gap)) / 5 + 24rem);
+    max-width: calc((100vw - 2 * var(--px) - (var(--work-count) - 1) * var(--work-gap)) / var(--work-count) + 24rem);
   }
 }
 .work-grid.is-visible .work-item {
