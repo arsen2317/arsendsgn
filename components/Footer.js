@@ -70,7 +70,7 @@ export default function Footer() {
         <div className={`footer-nav-item pink cycling${fade2 ? ' fade' : ''}`}>{word2}</div>
       </nav>
       <div className="footer-bottom">
-        <div className="footer-copy"><span>© 2026 Arsen Arakelyan</span></div>
+        <div className="footer-copy"><span>© 2027 Arsen Arakelyan</span></div>
         <div className="badge-wrap"><span className="badge yellow" onClick={() => downloadCV(lang)} style={{ cursor: 'pointer' }}><ST>{tr.footer.downloadCv}</ST></span></div>
         <div className="footer-links">
           <div className="badge-wrap"><a href="mailto:arsart94@yandex.ru" className="badge primary"><ST>E-mail</ST></a></div>

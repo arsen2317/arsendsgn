@@ -608,7 +608,7 @@ export default function RevolutInterviewCase() {
             arackelian.arsen@gmail.com
           </a>
         </div>
-        <span className="menu-copy">© 2026 Arsen Arakelyan</span>
+        <span className="menu-copy">© 2027 Arsen Arakelyan</span>
       </div>
 
       {/* ── HEADER ── */}

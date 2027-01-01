@@ -41,7 +41,7 @@
 
 .card:hover {
   transform: scale(1.02);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.25);
 }
 
 /* ─── Card image area ────────────────────────────────────────────────────────── */
@@ -106,7 +106,7 @@
   font-size: 1.2rem;
   font-weight: 500;
   padding: 0.5rem 1rem;
-  border-radius: 100px;
+  border-radius: 10rem;
   background: rgba(255, 255, 255, 0.08);
   color: rgba(250, 246, 239, 0.75);
 }
@@ -132,7 +132,7 @@
 }
 
 .card:hover .cardArrow {
-  transform: translateX(6px);
+  transform: translateX(0.6rem);
 }
 
 /* ─── Mobile ─────────────────────────────────────────────────────────────────── */

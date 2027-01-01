@@ -222,7 +222,7 @@
   height: 100%;
   object-fit: contain;
   border-radius: 0.4rem;
-  filter: drop-shadow(0 12px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 1.2rem 0.6rem rgba(0, 0, 0, 0.25));
 }
 
 /* Slide 5 — four dark cards in a 2x2 grid, same look as slide 1's two cards */
@@ -251,7 +251,7 @@
   display: block;
   flex-shrink: 1;
   object-fit: contain;
-  filter: drop-shadow(0 12px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 1.2rem 0.6rem rgba(0, 0, 0, 0.25));
 }
 
 /* Phone mockup — frame on top, video behind in screen area */
@@ -260,7 +260,7 @@
   height: 100%;
   width: auto;
   flex-shrink: 0;
-  filter: drop-shadow(0 12px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 1.2rem 0.6rem rgba(0, 0, 0, 0.25));
 }
 
 .phoneFrame {
@@ -380,8 +380,8 @@
 
 .outroTag {
   background: rgba(250, 246, 239, 0.85) !important;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(0.5rem);
+  -webkit-backdrop-filter: blur(0.5rem);
   padding: 2rem 2.8rem !important;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(4.0rem, 2.18rem + 3.89vw, 7.5rem);
@@ -415,8 +415,8 @@
   pointer-events: none;
   z-index: 2;
   background: rgba(17, 17, 17, 0.35);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(1.2rem);
+  -webkit-backdrop-filter: blur(1.2rem);
   border-radius: var(--r-xs);
   padding: 0.7rem 1rem;
 }

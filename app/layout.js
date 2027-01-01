@@ -61,6 +61,14 @@ const forum = localFont({
 //   display: 'swap',
 // });
 
+/* Small chips and links (badges, case tags, copyright): Noto Sans Mono, OFL, Regular,
+   Latin + Cyrillic subset from Google Fonts */
+const monoFont = localFont({
+  src: '../public/fonts/NotoSansMono-Regular.woff2',
+  variable: '--font-mono',
+  display: 'swap',
+});
+
 export const metadata = {
   title: 'Arsen Arakelyan — Product Designer',
   description: 'Product designer portfolio',
@@ -69,7 +77,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ru" className={`${uiFont.variable} ${fkRaster.variable} ${forum.variable}`}>
+    <html lang="ru" className={`${uiFont.variable} ${fkRaster.variable} ${forum.variable} ${monoFont.variable}`}>
       <body>
         <LangProvider>{children}</LangProvider>
         <Typograph />
