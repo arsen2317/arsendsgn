@@ -85,9 +85,11 @@
   .hard,
   .soft {
     font-size: 1.4rem;
-    letter-spacing: normal; /* small on phones: no negative tracking */
+    letter-spacing: 0.04em; /* small on phones: small-text tracking and leading */
+    line-height: 1.1;
     padding: 0.8rem 1.4rem;
   }
+  .multiline { line-height: 1.1; }
 
   .icon {
     width: 6rem;

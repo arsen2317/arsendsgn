@@ -63,9 +63,9 @@
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(2.0rem, 0.6vw + 1.6rem, 2.5rem);
   color: var(--text-primary);
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .skillTags {
@@ -424,9 +424,9 @@
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: 1.7rem;
   color: var(--text-light);
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .counterSep,

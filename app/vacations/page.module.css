@@ -61,9 +61,9 @@
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(1.3rem, 1rem + 0.4vw, 1.6rem);
   color: var(--text-primary);
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .skillTags {
@@ -304,9 +304,9 @@
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: 1.1rem;
   color: var(--text-light);
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .counterSep,
@@ -439,7 +439,7 @@
   height: 3.6rem;
   padding: 0 1.4rem;
   font-size: 1.3rem;
-  letter-spacing: normal;
+  letter-spacing: 0.04em;
   border: 0;
 }
 
@@ -507,9 +507,9 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .demoActions {
@@ -609,9 +609,9 @@
     font-size: 1.2rem;
     color: var(--text-primary);
     opacity: 0.6;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
   /* The CTA lives under the skill tags on phones — hide the copy over the screenshot */

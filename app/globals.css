@@ -58,13 +58,14 @@ body {
   color: var(--text-primary);
   padding-top: 104px;
   overflow-x: hidden;
-  line-height: 0.9;
+  line-height: 1.1;
 }
 
-/* Tracking of the pixel font: small text (nav, menu, footer, badges, captions) keeps normal
-   tracking; big text sets letter-spacing: -0.1em (and --ls for its children) in its own rule.
+/* Pixel font: small text (nav, menu, footer, badges, captions) — line-height 1.1, letter-spacing 0.04em
+   (the defaults here and on body); big text sets line-height 0.9 and letter-spacing -0.1em (and --ls
+   for its children) in its own rule.
    :where() keeps this at zero specificity, so class rules always win. */
-:where(body *) { letter-spacing: var(--ls, normal); }
+:where(body *) { letter-spacing: var(--ls, 0.04em); }
 
 /* ─── HEADER ──────────────────────────────────────────── */
 .header {
@@ -104,9 +105,9 @@ body {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   position: relative;
   overflow: hidden;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .logo {
@@ -129,9 +130,9 @@ body {
   text-decoration: none;
   --h: 38px;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 .logo:hover { border-radius: var(--r-lg); transition-delay: 0s; }
 .logo .st-wrap { height: 1.3em; }
@@ -162,9 +163,9 @@ body {
   text-transform: uppercase;
   color: rgba(250, 246, 239, 0.4);
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .lang-toggle:hover {
@@ -196,9 +197,9 @@ body {
   cursor: pointer;
   font-family: var(--font-raster), ui-sans-serif, system-ui, sans-serif;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 .header-back:hover { border-radius: var(--r-lg); transition-delay: 0s; }
 
@@ -222,9 +223,9 @@ body {
   text-decoration: none;
   --h: 38px;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 .nav-item.square { border-radius: var(--r-xs); }
 .nav-item.pill   { border-radius: var(--r-lg); }
@@ -263,9 +264,9 @@ body {
   cursor: pointer;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   transition: opacity 0.2s ease, color 0.3s ease;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 .header-hint:hover { opacity: 0.55; }
 .header-hint--reset { color: var(--text-primary); font-weight: 500; }
@@ -422,9 +423,9 @@ body {
 .hero-socials .badge {
   font-family: var(--font-raster), ui-sans-serif, system-ui, sans-serif;
   font-size: 12px;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .badge {
@@ -440,16 +441,16 @@ body {
   color: var(--bg-dark);
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   cursor: pointer;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 .badge .st-wrap { height: 1.3em; }
 .badge .st > span { height: 1.3em; display: flex; align-items: center; flex-shrink: 0; }
 .badge:hover .st  { transform: translateY(-50%); }
 .badge.yellow  { background: var(--accent-yellow); transition: opacity 0.2s ease; }
 .badge--fade   { opacity: 0; }
-.badge.button  { background: var(--bg-button); font-size: 12px; letter-spacing: normal; }
+.badge.button  { background: var(--bg-button); font-size: 12px; letter-spacing: 0.04em; }
 .badge.primary { background: var(--bg-primary); }
 .badge-wrap { display: flex; align-items: flex-start; }
 
@@ -542,9 +543,9 @@ body {
   overflow: hidden;
   --h: 38px;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 .about-cta:hover { border-radius: var(--r-lg); transition-delay: 0s; }
 .about-cta .st-wrap { height: 1.3em; }
@@ -627,9 +628,9 @@ body {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   white-space: nowrap;
   cursor: default;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .work-grid {
@@ -777,9 +778,9 @@ html.entrance-ready [data-word] {
   padding: 6px 10px;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   white-space: nowrap;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .case-desc { overflow: hidden; }
@@ -826,9 +827,9 @@ html.entrance-ready [data-word] {
   white-space: nowrap;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   background: var(--bg-secondary);
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 .footer-nav-item.square   { border-radius: var(--r-xs); }
 .footer-nav-item.lavender { border-radius: var(--r-lg); }
@@ -894,9 +895,9 @@ html.entrance-ready [data-word] {
   text-transform: uppercase;
   cursor: pointer;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 /* ── Nav — same nav-item components, stacked center ── */
@@ -950,7 +951,7 @@ html.entrance-ready [data-word] {
   height: 20px !important;
   font-size: 10px !important;
   padding: 0 10px !important;
-  letter-spacing: normal !important;
+  letter-spacing: 0.04em !important;
   font-weight: 500 !important;
 }
 
@@ -959,7 +960,7 @@ html.entrance-ready [data-word] {
   height: 20px !important;
   font-size: 10px !important;
   padding: 0 10px !important;
-  letter-spacing: normal !important;
+  letter-spacing: 0.04em !important;
   font-weight: 500 !important;
 }
 
@@ -969,7 +970,7 @@ html.entrance-ready [data-word] {
   font-size: 12px;
   color: var(--text-primary);
   text-decoration: none;
-  letter-spacing: normal;
+  letter-spacing: 0.04em;
   opacity: 0.65;
   transition: opacity 0.2s ease;
 }
@@ -983,7 +984,7 @@ html.entrance-ready [data-word] {
   font-size: 12px;
   color: var(--text-primary);
   text-decoration: none;
-  letter-spacing: normal;
+  letter-spacing: 0.04em;
   opacity: 0.65;
 }
 .menu-email:hover { opacity: 1; }
@@ -1131,6 +1132,7 @@ html.entrance-ready [data-word] {
     height: 60px;
     font-size: 25.4px;
     letter-spacing: -0.1em;
+    line-height: 0.9;
     padding: 0 28px;
     width: auto;
   }
@@ -1208,9 +1210,9 @@ html.entrance-ready [data-word] {
   text-transform: uppercase;
   color: var(--text-light);
   opacity: 0.4;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .terminal-esc-btn {
@@ -1229,9 +1231,9 @@ html.entrance-ready [data-word] {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   opacity: 0.55;
   transition: opacity 0.2s ease;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 .terminal-esc-btn:hover { opacity: 1; }
 
@@ -1248,9 +1250,9 @@ html.entrance-ready [data-word] {
   font-size: 14px;
   color: var(--accent-yellow);
   flex-shrink: 0;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .terminal-input {
@@ -1261,9 +1263,9 @@ html.entrance-ready [data-word] {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: 14px;
   color: var(--text-light);
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 .terminal-input::placeholder { color: rgba(250,246,239,0.3); }
 
@@ -1280,9 +1282,9 @@ html.entrance-ready [data-word] {
   color: var(--text-light);
   opacity: 0.3;
   margin-bottom: 4px;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .terminal-cmd {
@@ -1306,9 +1308,9 @@ html.entrance-ready [data-word] {
   font-size: 12px;
   color: var(--text-light);
   text-transform: uppercase;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .terminal-cmd-desc {
@@ -1316,9 +1318,9 @@ html.entrance-ready [data-word] {
   font-size: 11px;
   color: var(--text-light);
   opacity: 0.35;
-  line-height: 0.9;
-  letter-spacing: normal;
-  --ls: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 @media (max-width: 900px) {
