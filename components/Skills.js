@@ -165,9 +165,9 @@ export default function Skills() {
 
       /* Calmer flight: a hit tag speeds up over a few frames instead of in one, and flies and spins
          slower. Fast spins and one-frame jumps in speed read as judder and leave a trail. */
-      const MAX_V = 18;         // px per 16.7 ms
-      const MAX_DV = 1.6;       // max velocity change from the cursor per physics step
-      const MAX_SPIN = 0.09;    // rad per 16.7 ms
+      const MAX_V = 26;         // px per 16.7 ms
+      const MAX_DV = 3.0;       // max velocity change from the cursor per physics step
+      const MAX_SPIN = 0.16;    // rad per 16.7 ms
       const POINTER_SMOOTH = 1 - Math.exp(-(1000 / 120) / 45); // ~45 ms time constant
       const stir = () => {
         // Pointer velocity (px per 16.7 ms) from its movement during this step; fades to 0 when it stops
@@ -186,7 +186,7 @@ export default function Skills() {
           if (d > RADIUS) return;
           const f = 1 - d / RADIUS;
           const fall = f * f * (3 - 2 * f); // smoothstep falloff
-          const blend = 0.08 * fall;
+          const blend = 0.14 * fall;
           // Advect: pull the tag's velocity toward the pointer's velocity.
           // getVelocity/setVelocity work in px per 16.7 ms whatever the step size (body.velocity is per step)
           const cur = Body.getVelocity(body);
@@ -207,7 +207,7 @@ export default function Skills() {
           if (v > MAX_V) { vx *= MAX_V / v; vy *= MAX_V / v; }
           Body.setVelocity(body, { x: vx, y: vy });
           // Spin: cross product of offset and pointer velocity
-          const spin = ((dx * pointer.vy - dy * pointer.vx) / (RADIUS * RADIUS)) * 0.15 * fall;
+          const spin = ((dx * pointer.vy - dy * pointer.vx) / (RADIUS * RADIUS)) * 0.3 * fall;
           Body.setAngularVelocity(body, Math.max(-MAX_SPIN, Math.min(MAX_SPIN, Body.getAngularVelocity(body) * 0.97 + spin)));
         });
       };
