@@ -266,7 +266,7 @@ body {
   padding: 0 1.6rem;
   font-size: 1.3rem;
   color: var(--text-primary);
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
   background: transparent;
   border: none;
