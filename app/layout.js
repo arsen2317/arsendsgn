@@ -3,20 +3,32 @@ import { LangProvider } from '../context/LangContext';
 import Typograph from '../components/Typograph';
 import './globals.css';
 
-/* Trying Medeo Pixel (medeo-font 1.1.0, OFL, self-hosted like the other fonts) instead of
-   FFVIIVector. To go back, swap the two blocks: the old font file is still in public/fonts. */
+/* Main pixel font: FK Raster Grotesk Sharp with our Cyrillic (scripts/raster-cyrillic).
+   At 100% its cap height equals what FFVIIVector had at size-adjust 148%, so every font-size
+   in the CSS keeps the same visual size. The ascent/descent overrides copy FFVIIVector's line box
+   (111% / 37% of the font size), so line heights and vertical positions stay as they were.
+   Alternatives kept for a quick switch: FFVIIVector (size-adjust 148%), Medeo Pixel (115%). */
 const uiFont = localFont({
-  src: '../public/fonts/MedeoPixelVariable.woff',
+  src: '../public/fonts/FKRasterGrotesk.woff2',
   variable: '--font-ui',
   display: 'swap',
-  // Matches the cap height FFVIIVector had at 148%, so sizes across the site stay about the same
-  declarations: [{ prop: 'size-adjust', value: '115%' }],
+  declarations: [
+    { prop: 'ascent-override', value: '111%' },
+    { prop: 'descent-override', value: '37%' },
+    { prop: 'line-gap-override', value: '0%' },
+  ],
 });
 // const uiFont = localFont({
 //   src: '../public/fonts/FFVIIVector_x95.woff2',
 //   variable: '--font-ui',
 //   display: 'swap',
 //   declarations: [{ prop: 'size-adjust', value: '148%' }],
+// });
+// const uiFont = localFont({
+//   src: '../public/fonts/MedeoPixelVariable.woff',
+//   variable: '--font-ui',
+//   display: 'swap',
+//   declarations: [{ prop: 'size-adjust', value: '115%' }],
 // });
 
 const fkRaster = localFont({
