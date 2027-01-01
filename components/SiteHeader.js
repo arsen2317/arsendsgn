@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import LangToggle from './LangToggle';
+import { useLang } from '../context/LangContext';
+import { t } from '../lib/i18n';
 
 const ST = ({ children }) => (
   <span className="st-wrap">
@@ -23,7 +25,7 @@ const ST = ({ children }) => (
  * navItems   – [{ label, pill?, href?, onClick? }]
  * hintReset  – shows "reset" instead of hintLabel
  * onHint     – if provided, renders the hint button; if null, button is hidden
- * hintLabel  – defaults to "Press / for?"
+ * hintLabel  – defaults to the translated "Press / for?"
  */
 export default function SiteHeader({
   backHref     = null,
@@ -34,8 +36,10 @@ export default function SiteHeader({
   navItems     = [],
   hintReset    = false,
   onHint       = null,
-  hintLabel    = 'Press / for?',
+  hintLabel,
 }) {
+  const { lang } = useLang();
+  const hdr = t[lang].header;
   const internalNavRef = useRef(null);
   const ref = navRef ?? internalNavRef;
   const hintRef = useRef(null);
@@ -129,7 +133,7 @@ export default function SiteHeader({
             className={`header-hint${hintReset ? ' header-hint--reset' : ''}${hintOnDark ? ' header-hint--on-dark' : ''}`}
             onClick={onHint}
           >
-            {hintReset ? 'reset' : hintLabel}
+            {hintReset ? hdr.reset : (hintLabel ?? hdr.hint)}
           </button>
         )}
 
@@ -137,8 +141,10 @@ export default function SiteHeader({
           className={`menu-btn${menuOpen ? ' menu-btn--open' : ''}`}
           onClick={onMenuToggle}
         >
-          <span className="menu-btn-text menu-btn-text--menu">Menu</span>
-          <span className="menu-btn-text menu-btn-text--close">Close</span>
+          {/* Invisible copy of the longer label gives the button its width (the two labels are absolute) */}
+          <span className="menu-btn-sizer" aria-hidden="true">{hdr.close.length > hdr.menu.length ? hdr.close : hdr.menu}</span>
+          <span className="menu-btn-text menu-btn-text--menu">{hdr.menu}</span>
+          <span className="menu-btn-text menu-btn-text--close">{hdr.close}</span>
         </button>
       </div>
     </header>

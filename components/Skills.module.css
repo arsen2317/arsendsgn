@@ -16,6 +16,7 @@
   margin: 0;
   position: relative;
   z-index: 1;
+  --ls: normal;
 }
 
 
@@ -31,11 +32,14 @@
   color: var(--text-light);
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(2.8rem, 1.6571rem + 1.1161vw, 3.8rem);
-  line-height: 1;
   font-weight: 400;
   padding: 1.2rem 2rem;
   user-select: none;
   will-change: transform;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  font-variation-settings: "pxls" 30, "jnts" 100;
+  --ls: -0.1em;
 }
 
 .hard {
@@ -45,7 +49,7 @@
 .multiline {
   white-space: normal;
   text-align: center;
-  line-height: 1;
+  line-height: 0.9;
 }
 
 .soft {
@@ -82,8 +86,12 @@
   .hard,
   .soft {
     font-size: 1.4rem;
+    letter-spacing: 0.04em; /* small on phones: small-text tracking and leading */
+    line-height: 1.1;
+    font-variation-settings: normal; /* small on phones: plain Sharp */
     padding: 0.8rem 1.4rem;
   }
+  .multiline { line-height: 1.1; }
 
   .icon {
     width: 6rem;
@@ -100,3 +108,4 @@
     height: 3.6rem;
   }
 }
+

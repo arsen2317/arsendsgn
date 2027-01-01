@@ -28,7 +28,7 @@ The site is also deployed to Vercel; the stable Git Branch URL pattern is `arsen
 
 ## Typography
 
-- `lib/typograph.js` (installed site-wide by `components/Typograph.js` in `app/layout.js`) puts non-breaking spaces after 1–2-letter words and short prepositions/conjunctions (RU + EN), before dashes and particles, and between numbers and words, via a MutationObserver — so copy in `lib/i18n.js` and components is written with normal spaces. Inputs/code/contenteditable are skipped; `data-no-typograph` opts an element out. `FKRasterGrotesk` has no U+00A0 glyph — it is only used for one-line labels, keep it that way or the fallback font's space will show.
+- `lib/typograph.js` (installed site-wide by `components/Typograph.js` in `app/layout.js`) puts non-breaking spaces after 1–2-letter words and short prepositions/conjunctions (RU + EN), before dashes and particles, and between numbers and words, via a MutationObserver — so copy in `lib/i18n.js` and components is written with normal spaces. Inputs/code/contenteditable are skipped; `data-no-typograph` opts an element out. `FKRasterGrotesk` now has Cyrillic and a no-break space, added by `scripts/raster-cyrillic/` (see its README; the original file is kept there).
 
 ## Vacations case (`app/vacations`)
 

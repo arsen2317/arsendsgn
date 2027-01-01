@@ -43,9 +43,12 @@
 .caseTagText {
   font-size: clamp(3.3rem, 3.08rem + 0.5vw, 4.0rem);
   color: var(--text-primary);
-  line-height: 1;
   white-space: nowrap;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  font-variation-settings: "pxls" 30, "jnts" 100;
+  --ls: -0.1em;
 }
 
 .subtitleBox {
@@ -60,8 +63,10 @@
 .subtitle {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(2.0rem, 0.6vw + 1.6rem, 2.5rem);
-  line-height: 1;
   color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .skillTags {
@@ -102,6 +107,8 @@
   color: var(--text-primary);
   line-height: 1.45;
   font-weight: 500;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .descList {
@@ -121,6 +128,8 @@
   font-weight: 500;
   padding-left: 1.4em;
   text-indent: -1.4em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .descList li::before {
@@ -213,7 +222,7 @@
   height: 100%;
   object-fit: contain;
   border-radius: 0.4rem;
-  filter: drop-shadow(0 12px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 1.2rem 0.6rem rgba(0, 0, 0, 0.25));
 }
 
 /* Slide 5 — four dark cards in a 2x2 grid, same look as slide 1's two cards */
@@ -242,7 +251,7 @@
   display: block;
   flex-shrink: 1;
   object-fit: contain;
-  filter: drop-shadow(0 12px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 1.2rem 0.6rem rgba(0, 0, 0, 0.25));
 }
 
 /* Phone mockup — frame on top, video behind in screen area */
@@ -251,7 +260,7 @@
   height: 100%;
   width: auto;
   flex-shrink: 0;
-  filter: drop-shadow(0 12px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 1.2rem 0.6rem rgba(0, 0, 0, 0.25));
 }
 
 .phoneFrame {
@@ -319,6 +328,10 @@
   white-space: nowrap;
   text-decoration: none;
   transition: border-radius 0.5s cubic-bezier(0.19, 1, 0.22, 1) 0.15s;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  font-variation-settings: "pxls" 30, "jnts" 100;
+  --ls: -0.1em;
 }
 
 .prototypeBtn:hover {
@@ -367,14 +380,17 @@
 
 .outroTag {
   background: rgba(250, 246, 239, 0.85) !important;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(0.5rem);
+  -webkit-backdrop-filter: blur(0.5rem);
   padding: 2rem 2.8rem !important;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(4.0rem, 2.18rem + 3.89vw, 7.5rem);
   color: var(--text-primary);
-  line-height: 1;
   white-space: nowrap;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  font-variation-settings: "pxls" 30, "jnts" 100;
+  --ls: -0.1em;
 }
 
 .outroCycling {
@@ -399,8 +415,8 @@
   pointer-events: none;
   z-index: 2;
   background: rgba(17, 17, 17, 0.35);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(1.2rem);
+  -webkit-backdrop-filter: blur(1.2rem);
   border-radius: var(--r-xs);
   padding: 0.7rem 1rem;
 }
@@ -411,6 +427,9 @@
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: 1.7rem;
   color: var(--text-light);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .counterSep,
@@ -532,7 +551,9 @@
     color: var(--text-primary);
     line-height: 1.45;
     font-weight: 500;
-  }
+  letter-spacing: normal;
+  --ls: normal;
+}
 
   .mobileDesc .descList li {
     font-size: 1.6rem;

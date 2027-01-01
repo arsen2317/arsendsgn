@@ -41,9 +41,12 @@
 .caseTagText {
   font-size: clamp(2.1rem, 1.9786rem + 0.3236vw, 2.6rem);
   color: var(--text-primary);
-  line-height: 1;
   white-space: nowrap;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  font-variation-settings: "pxls" 30, "jnts" 100;
+  --ls: -0.1em;
 }
 
 .subtitleBox {
@@ -58,8 +61,10 @@
 .subtitle {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(1.3rem, 1rem + 0.4vw, 1.6rem);
-  line-height: 1.4;
   color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .skillTags {
@@ -96,6 +101,8 @@
   color: var(--text-primary);
   line-height: 1.45;
   font-weight: 500;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 /* ─── RIGHT PANEL ───────────────────────────────────────── */
@@ -227,7 +234,7 @@
   display: block;
   flex-shrink: 1;
   object-fit: contain;
-  filter: drop-shadow(0 12px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 1.2rem 0.6rem rgba(0, 0, 0, 0.25));
 }
 
 /* Remove the drop-shadow on screens that don't need it */
@@ -247,7 +254,7 @@
   height: 100%;
   width: auto;
   flex-shrink: 0;
-  filter: drop-shadow(0 12px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 1.2rem 0.6rem rgba(0, 0, 0, 0.25));
 }
 
 .phoneFrame {
@@ -290,7 +297,7 @@
   transform: translateX(-50%);
   width: auto;
   height: calc(100% - clamp(6.4rem, 4rem + 12vw, 18rem));
-  filter: drop-shadow(0 12px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 1.2rem 0.6rem rgba(0, 0, 0, 0.25));
 }
 
 /* Slide 9 — phone mockup centered, sized so exactly its bottom half stays inside the card */
@@ -301,7 +308,7 @@
   transform: translateX(-50%);
   width: auto;
   height: calc(2 * (100% - clamp(6.4rem, 4rem + 12vw, 18rem)));
-  filter: drop-shadow(0 12px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 1.2rem 0.6rem rgba(0, 0, 0, 0.25));
 }
 
 /* Slide 10 — foreground illustration over full-bleed background, inset on the sides only */
@@ -354,8 +361,8 @@
   pointer-events: none;
   z-index: 2;
   background: rgba(17, 17, 17, 0.35);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(1.2rem);
+  -webkit-backdrop-filter: blur(1.2rem);
   border-radius: var(--r-xs);
   padding: 0.7rem 1rem;
 }
@@ -366,6 +373,9 @@
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: 1.1rem;
   color: var(--text-light);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  --ls: 0.04em;
 }
 
 .counterSep,
@@ -519,5 +529,7 @@
     color: var(--text-primary);
     line-height: 1.45;
     font-weight: 500;
-  }
+  letter-spacing: normal;
+  --ls: normal;
+}
 }

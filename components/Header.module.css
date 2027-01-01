@@ -11,8 +11,8 @@
 
 .header.scrolled {
   background: rgba(250, 246, 239, 0.8);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(1rem);
+  -webkit-backdrop-filter: blur(1rem);
   border-bottom: 1px solid var(--border);
 }
 
@@ -67,7 +67,7 @@
 }
 
 @keyframes fadeInLogo {
-  from { opacity: 0; transform: translateY(-4px); }
+  from { opacity: 0; transform: translateY(-0.4rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -119,7 +119,7 @@
 .hamburger {
   display: none;
   flex-direction: column;
-  gap: 5px;
+  gap: 0.5rem;
   background: none;
   border: none;
   cursor: pointer;
@@ -136,7 +136,7 @@
 }
 
 .barOpen1 {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(0.7rem) rotate(45deg);
 }
 
 .barOpen2 {
@@ -144,7 +144,7 @@
 }
 
 .barOpen3 {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-0.7rem) rotate(-45deg);
 }
 
 /* ─── Mobile ─────────────────────────────────────────────────────────────────── */

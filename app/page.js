@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Skills from '../components/Skills';
 import SiteHeader from '../components/SiteHeader';
@@ -71,6 +71,7 @@ export default function Home() {
   const drawingCanvasRef = useRef(null);
   const strokesRef = useRef([]);
   const fxRef = useRef(null);
+  const cardFxRef = useRef(null);
   const noireRef = useRef(null);
   const drawMusicRef = useRef(null);
   const fahhRef = useRef(null);
@@ -101,9 +102,12 @@ export default function Home() {
     const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
     const audio = new Audio(`${base}/fx.mp3`);
     fxRef.current = audio;
+    // Case cards: the same click a fourth lower (public/fx-card.mp3, made from fx.mp3)
+    const cardAudio = new Audio(`${base}/fx-card.mp3`);
+    cardFxRef.current = cardAudio;
 
     const unlock = () => {
-      audio.play().then(() => { audio.pause(); audio.currentTime = 0; }).catch(() => {});
+      for (const a of [audio, cardAudio]) a.play().then(() => { a.pause(); a.currentTime = 0; }).catch(() => {});
     };
     window.addEventListener('pointerdown', unlock, { once: true });
     window.addEventListener('keydown', unlock, { once: true });
@@ -116,6 +120,40 @@ export default function Home() {
   const playFx = () => {
     if (!fxRef.current) return;
     fxRef.current.cloneNode().play().catch(() => {});
+  };
+
+  /* Hero: the name block is centred on the screen height. Only on low screens, where the centred
+     block ends up just above the bottom items (experience, socials) and looks misaligned, it drops
+     onto their bottom line (.hero--aligned) — if they all fit on one horizontal line. */
+  useLayoutEffect(() => {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const name = hero.querySelector('.hero-name');
+    const exp = hero.querySelector('.hero-exp');
+    const socials = hero.querySelector('.hero-socials');
+    const badge = hero.querySelector('.hero-socials .badge');
+    if (!name || !exp || !socials || !badge) return;
+    const update = () => {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      hero.classList.remove('hero--aligned'); // measure the centred position
+      const n = name.getBoundingClientRect();
+      const fits = window.innerWidth > 900
+        && n.left - exp.getBoundingClientRect().right >= 2.4 * rem
+        && socials.getBoundingClientRect().left - n.right >= 2.4 * rem;
+      const close = badge.getBoundingClientRect().bottom - n.bottom < 6 * rem;
+      hero.classList.toggle('hero--aligned', fits && close);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    [hero, name, exp, socials].forEach(el => ro.observe(el));
+    return () => ro.disconnect();
+  }, []);
+
+  /* Hover sound of the case cards — only where cards widen on hover (mouse, desktop) */
+  const playCardFx = () => {
+    if (!cardFxRef.current) return;
+    if (!window.matchMedia('(hover: hover) and (min-width: 901px)').matches) return;
+    cardFxRef.current.cloneNode().play().catch(() => {});
   };
 
   /* noire/draw/fahh are rarely used — fetch them on first actual use instead of on every page load */
@@ -650,7 +688,7 @@ export default function Home() {
           </a>
         </div>
 
-        <span className="menu-copy">© 2026 Arsen Arakelyan</span>
+        <span className="menu-copy">© 2027 Arsen Arakelyan</span>
       </div>
 
       {/* ── TOS COMMAND TERMINAL ── */}
@@ -790,7 +828,7 @@ export default function Home() {
           </div>
         </div>
         <div className="work-grid">
-          <a href="/sber" className="work-item">
+          <a href="/sber" className="work-item" onMouseEnter={playCardFx}>
             <div className="work-thumb">
               <video
                 poster="/sber-poster.webp"
@@ -801,7 +839,7 @@ export default function Home() {
             </div>
             <p className="work-title">Sber</p>
           </a>
-          <a href="/po-copilot" className="work-item">
+          <a href="/po-copilot" className="work-item" onMouseEnter={playCardFx}>
             <div className="work-thumb">
               <img
                 src="/images/copilot4.webp"
@@ -812,7 +850,7 @@ export default function Home() {
             </div>
             <p className="work-title">PO-Copilot</p>
           </a>
-          <a href="/vibes" className="work-item">
+          <a href="/vibes" className="work-item" onMouseEnter={playCardFx}>
             <div className="work-thumb">
               <div className="work-thumb-vibes">
                 <video
@@ -824,7 +862,7 @@ export default function Home() {
             </div>
             <p className="work-title">Vibes</p>
           </a>
-          <a href="/tj" className="work-item">
+          <a href="/tj" className="work-item" onMouseEnter={playCardFx}>
             <div className="work-thumb">
               <video
                 src="/tj-720p.mp4"
@@ -849,7 +887,7 @@ export default function Home() {
           <div className={`footer-nav-item pink cycling${fade2 ? ' fade' : ''}`}>{word2}</div>
         </nav>
         <div className="footer-bottom">
-          <div className="footer-copy"><span>© 2026 Arsen Arakelyan</span></div>
+          <div className="footer-copy"><span>© 2027 Arsen Arakelyan</span></div>
           <div className="badge-wrap"><span className="badge yellow" onMouseEnter={playFx} onClick={() => downloadCV(lang)} style={{cursor:'pointer'}}><ST>{tr.footer.downloadCv}</ST></span></div>
           <div className="footer-links">
             <div className="badge-wrap"><a href="mailto:arsart94@yandex.ru" className="badge primary" onMouseEnter={playFx}><ST>E-mail</ST></a></div>
