@@ -122,23 +122,26 @@ export default function Home() {
     fxRef.current.cloneNode().play().catch(() => {});
   };
 
-  /* Hero: when the name block and the bottom items (experience, socials) fit on one horizontal line,
-     the name block drops so its bottom lines up with theirs (.hero--aligned). Otherwise it stays centred.
-     Only horizontal extents are compared, so toggling the class can't change the result. */
+  /* Hero: the name block is centred on the screen height. Only on low screens, where the centred
+     block ends up just above the bottom items (experience, socials) and looks misaligned, it drops
+     onto their bottom line (.hero--aligned) — if they all fit on one horizontal line. */
   useLayoutEffect(() => {
     const hero = document.getElementById('hero');
     if (!hero) return;
     const name = hero.querySelector('.hero-name');
     const exp = hero.querySelector('.hero-exp');
     const socials = hero.querySelector('.hero-socials');
-    if (!name || !exp || !socials) return;
-    const GAP = 24;
+    const badge = hero.querySelector('.hero-socials .badge');
+    if (!name || !exp || !socials || !badge) return;
     const update = () => {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      hero.classList.remove('hero--aligned'); // measure the centred position
       const n = name.getBoundingClientRect();
       const fits = window.innerWidth > 900
-        && n.left - exp.getBoundingClientRect().right >= GAP
-        && socials.getBoundingClientRect().left - n.right >= GAP;
-      hero.classList.toggle('hero--aligned', fits);
+        && n.left - exp.getBoundingClientRect().right >= 2.4 * rem
+        && socials.getBoundingClientRect().left - n.right >= 2.4 * rem;
+      const close = badge.getBoundingClientRect().bottom - n.bottom < 6 * rem;
+      hero.classList.toggle('hero--aligned', fits && close);
     };
     update();
     const ro = new ResizeObserver(update);

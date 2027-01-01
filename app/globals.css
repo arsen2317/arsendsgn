@@ -293,8 +293,9 @@ body {
   min-height: calc(100vh - 10.4rem);
 }
 
-/* Wide screens (class set in app/page.js when everything fits on one line): the name block sits
-   at the bottom, its lower edge on the same line as the bottom of .hero-exp / .hero-socials
+/* Low screens (class set in app/page.js when the centred name block would end just above the
+   bottom items and they fit on one line): the name block sits at the bottom, its lower edge on
+   the same line as the bottom of .hero-exp / .hero-socials
    (.hero-bottom is 9rem tall with its 2rem-high items at the top → 7rem from the hero's bottom). */
 .hero.hero--aligned {
   justify-content: flex-end;
