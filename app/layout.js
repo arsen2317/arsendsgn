@@ -46,11 +46,20 @@ const fkRaster = localFont({
    unreachable/degraded from there, that fetch can hang or retry for a long
    time. Downloaded the single (non-subsetted-by-script) Forum woff2 once
    and self-host it, same as the other two fonts. */
+/* Body font: Noto Serif Condensed (OFL; wdth 75, Regular; Latin + Cyrillic subset from Google Fonts),
+   trying it instead of Forum. size-adjust 92.5% gives it Forum's cap height, so text blocks wrap to
+   the same number of lines. To go back, swap the two blocks (Forum-Regular.woff2 is still in public/fonts). */
 const forum = localFont({
-  src: '../public/fonts/Forum-Regular.woff2',
+  src: '../public/fonts/NotoSerifCondensed-Regular.woff2',
   variable: '--font-body',
   display: 'swap',
+  declarations: [{ prop: 'size-adjust', value: '92.5%' }],
 });
+// const forum = localFont({
+//   src: '../public/fonts/Forum-Regular.woff2',
+//   variable: '--font-body',
+//   display: 'swap',
+// });
 
 export const metadata = {
   title: 'Arsen Arakelyan — Product Designer',
