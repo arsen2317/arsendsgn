@@ -64,8 +64,8 @@
   font-size: clamp(2.0rem, 0.6vw + 1.6rem, 2.5rem);
   color: var(--text-primary);
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .skillTags {
@@ -425,8 +425,8 @@
   font-size: 1.7rem;
   color: var(--text-light);
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .counterSep,

@@ -61,9 +61,10 @@ body {
   line-height: 0.9;
 }
 
-/* Pixel font (FK Raster): tight tracking everywhere it is inherited. :where() keeps it at zero
-   specificity, so class rules win; Forum text rules set --ls: normal, which their children inherit. */
-:where(body *) { letter-spacing: var(--ls, -0.1em); }
+/* Tracking of the pixel font: small text (nav, menu, footer, badges, captions) keeps normal
+   tracking; big text sets letter-spacing: -0.1em (and --ls for its children) in its own rule.
+   :where() keeps this at zero specificity, so class rules always win. */
+:where(body *) { letter-spacing: var(--ls, normal); }
 
 /* ─── HEADER ──────────────────────────────────────────── */
 .header {
@@ -104,8 +105,8 @@ body {
   position: relative;
   overflow: hidden;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .logo {
@@ -129,8 +130,8 @@ body {
   --h: 38px;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 .logo:hover { border-radius: var(--r-lg); transition-delay: 0s; }
 .logo .st-wrap { height: 1.3em; }
@@ -162,8 +163,8 @@ body {
   color: rgba(250, 246, 239, 0.4);
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .lang-toggle:hover {
@@ -196,8 +197,8 @@ body {
   font-family: var(--font-raster), ui-sans-serif, system-ui, sans-serif;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 .header-back:hover { border-radius: var(--r-lg); transition-delay: 0s; }
 
@@ -222,8 +223,8 @@ body {
   --h: 38px;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 .nav-item.square { border-radius: var(--r-xs); }
 .nav-item.pill   { border-radius: var(--r-lg); }
@@ -263,8 +264,8 @@ body {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   transition: opacity 0.2s ease, color 0.3s ease;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 .header-hint:hover { opacity: 0.55; }
 .header-hint--reset { color: var(--text-primary); font-weight: 500; }
@@ -422,8 +423,8 @@ body {
   font-family: var(--font-raster), ui-sans-serif, system-ui, sans-serif;
   font-size: 12px;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .badge {
@@ -440,15 +441,15 @@ body {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   cursor: pointer;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 .badge .st-wrap { height: 1.3em; }
 .badge .st > span { height: 1.3em; display: flex; align-items: center; flex-shrink: 0; }
 .badge:hover .st  { transform: translateY(-50%); }
 .badge.yellow  { background: var(--accent-yellow); transition: opacity 0.2s ease; }
 .badge--fade   { opacity: 0; }
-.badge.button  { background: var(--bg-button); font-size: 12px; letter-spacing: -0.1em; }
+.badge.button  { background: var(--bg-button); font-size: 12px; letter-spacing: normal; }
 .badge.primary { background: var(--bg-primary); }
 .badge-wrap { display: flex; align-items: flex-start; }
 
@@ -478,9 +479,9 @@ body {
   width: calc(50% - 50px);
   margin-left: auto;
   margin-right: 0;
-  line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  --ls: -0.03em;
 }
 
 .dark-row {
@@ -542,8 +543,8 @@ body {
   --h: 38px;
   transition: border-radius 0.5s cubic-bezier(0.19,1,0.22,1) 0.15s;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 .about-cta:hover { border-radius: var(--r-lg); transition-delay: 0s; }
 .about-cta .st-wrap { height: 1.3em; }
@@ -627,8 +628,8 @@ body {
   white-space: nowrap;
   cursor: default;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .work-grid {
@@ -777,8 +778,8 @@ html.entrance-ready [data-word] {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   white-space: nowrap;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .case-desc { overflow: hidden; }
@@ -826,8 +827,8 @@ html.entrance-ready [data-word] {
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   background: var(--bg-secondary);
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 .footer-nav-item.square   { border-radius: var(--r-xs); }
 .footer-nav-item.lavender { border-radius: var(--r-lg); }
@@ -894,8 +895,8 @@ html.entrance-ready [data-word] {
   cursor: pointer;
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 /* ── Nav — same nav-item components, stacked center ── */
@@ -949,7 +950,7 @@ html.entrance-ready [data-word] {
   height: 20px !important;
   font-size: 10px !important;
   padding: 0 10px !important;
-  letter-spacing: -0.1em !important;
+  letter-spacing: normal !important;
   font-weight: 500 !important;
 }
 
@@ -958,7 +959,7 @@ html.entrance-ready [data-word] {
   height: 20px !important;
   font-size: 10px !important;
   padding: 0 10px !important;
-  letter-spacing: -0.1em !important;
+  letter-spacing: normal !important;
   font-weight: 500 !important;
 }
 
@@ -968,7 +969,7 @@ html.entrance-ready [data-word] {
   font-size: 12px;
   color: var(--text-primary);
   text-decoration: none;
-  letter-spacing: -0.1em;
+  letter-spacing: normal;
   opacity: 0.65;
   transition: opacity 0.2s ease;
 }
@@ -982,7 +983,7 @@ html.entrance-ready [data-word] {
   font-size: 12px;
   color: var(--text-primary);
   text-decoration: none;
-  letter-spacing: -0.1em;
+  letter-spacing: normal;
   opacity: 0.65;
 }
 .menu-email:hover { opacity: 1; }
@@ -1208,8 +1209,8 @@ html.entrance-ready [data-word] {
   color: var(--text-light);
   opacity: 0.4;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .terminal-esc-btn {
@@ -1229,8 +1230,8 @@ html.entrance-ready [data-word] {
   opacity: 0.55;
   transition: opacity 0.2s ease;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 .terminal-esc-btn:hover { opacity: 1; }
 
@@ -1248,8 +1249,8 @@ html.entrance-ready [data-word] {
   color: var(--accent-yellow);
   flex-shrink: 0;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .terminal-input {
@@ -1261,8 +1262,8 @@ html.entrance-ready [data-word] {
   font-size: 14px;
   color: var(--text-light);
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 .terminal-input::placeholder { color: rgba(250,246,239,0.3); }
 
@@ -1280,8 +1281,8 @@ html.entrance-ready [data-word] {
   opacity: 0.3;
   margin-bottom: 4px;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .terminal-cmd {
@@ -1306,8 +1307,8 @@ html.entrance-ready [data-word] {
   color: var(--text-light);
   text-transform: uppercase;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 .terminal-cmd-desc {
@@ -1316,8 +1317,8 @@ html.entrance-ready [data-word] {
   color: var(--text-light);
   opacity: 0.35;
   line-height: 0.9;
-  letter-spacing: -0.1em;
-  --ls: -0.1em;
+  letter-spacing: normal;
+  --ls: normal;
 }
 
 @media (max-width: 900px) {

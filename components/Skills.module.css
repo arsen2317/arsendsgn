@@ -85,6 +85,7 @@
   .hard,
   .soft {
     font-size: 1.4rem;
+    letter-spacing: normal; /* small on phones: no negative tracking */
     padding: 0.8rem 1.4rem;
   }
 
